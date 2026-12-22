@@ -1,0 +1,130 @@
+name: Build check
+
+# Build-only counterpart of ci-merge-checks.yml: the same library and
+# application builds, without the Cypress install, the e2e jobs or the
+# notification steps that need CYPRESS_KEY and the SAP npm registry tokens.
+# Needs no secrets or variables.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - develop
+      - develop-*
+      - release/*
+      - epic/**
+  workflow_dispatch:
+    # empty as it is used only to manually trigger the workflow
+
+permissions:
+  contents: read
+  # detect-changes lists the PR's files through the REST API
+  pull-requests: read
+
+env:
+  NODE_VERSION: '22'
+
+concurrency:
+  group: build-check-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  detect_changes:
+    name: Build - Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      RUN_BUILD_CHECKS: ${{ steps.detect_code_changes.outputs.RUN_CHECKS }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Detect code changes
+        id: detect_code_changes
+        uses: ./.github/actions/detect-changes
+
+  build_libs:
+    needs: [detect_changes]
+    name: Build - Spartacus libraries
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    if: ${{ needs.detect_changes.outputs.RUN_BUILD_CHECKS == 'true' }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Setup Node and Cache
+        uses: ./.github/actions/setup-node-and-cache
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache-key: ${{ github.event.pull_request.base.sha }}
+      - name: Snapshot source files before build
+        uses: ./.github/actions/build-integrity-check
+        with:
+          phase: snapshot
+      - name: Build Spartacus libraries
+        run: |
+          source ci-scripts/npm-commands.sh
+          export NODE_OPTIONS=--dns-result-order=ipv4first
+          build_libs_ci 2>&1 | tee build.log
+
+          results=$(grep "Warning: Can't resolve all parameters for" build.log || true)
+          if [[ -z "${results}" ]]; then
+            echo "Success: Spartacus production build was successful."
+            rm build.log
+          else
+            echo "ERROR: Spartacus production build failed."
+            echo "Check for 'Warning: Can't resolve all parameters for ...' in the build log."
+            rm build.log
+            exit 1
+          fi
+      - name: Verify source file integrity after build
+        uses: ./.github/actions/build-integrity-check
+        with:
+          phase: verify
+      - name: Cache built libraries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            dist
+          key: spartacus-libs-${{ github.event.pull_request.head.sha || github.run_id }}
+
+  build_apps:
+    needs: [build_libs]
+    name: Build - Spartacus apps - ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - spa_env: ci,b2c
+            build_type: csr
+            name: B2C CSR
+          - spa_env: ci,b2b
+            build_type: csr
+            name: B2B CSR
+          - spa_env: ci,b2c
+            build_type: ssr
+            name: B2C SSR
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Setup Node and Cache
+        uses: ./.github/actions/setup-node-and-cache
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache-key: ${{ github.event.pull_request.base.sha }}
+      - name: Restore built libraries
+        uses: ./.github/actions/restore-built-libraries
+        with:
+          cache-key: ${{ github.event.pull_request.head.sha || github.run_id }}
+          fail-on-cache-miss: true
+      - name: Build Spartacus app for ${{ matrix.spa_env }} (${{ matrix.build_type }})
+        env:
+          SPA_ENV: ${{ matrix.spa_env }}
+          NODE_OPTIONS: --dns-result-order=ipv4first
+          BUILD_TYPE: ${{ matrix.build_type }}
+        run: |
+          source ci-scripts/npm-commands.sh
+          echo "Building ${BUILD_TYPE} app for SPA_ENV: ${SPA_ENV}"
+          if [ "${BUILD_TYPE}" == "ssr" ]; then
+            build_ssr
+          else
+            build_csr
+          fi
