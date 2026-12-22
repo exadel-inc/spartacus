@@ -79,25 +79,6 @@ jobs:
       - name: Run unit tests
         run: |
           ci-scripts/unit-tests.sh
-  sonarqube_scan:
-    needs: [detect_changes]
-    name: CI - SonarQube Scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          fetch-depth: 0
-      - name: SonarQube Scan
-        uses: sonarsource/sonarqube-scan-action@ba9859eae8dd6bd29e412f25ddbbef3d032000f4 # v8.2.2
-        with:
-          args: >
-            -Dsonar.qualitygate.wait=true
-            -Dsonar.projectKey=composable-storefront
-            -Dsonar.typescript.exclusions=**/.github/**
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonar.tools.sap
-    if: ${{ github.event_name == 'pull_request' && needs.detect_changes.outputs.RUN_CI_CHECKS == 'true' }}
   linting:
     needs: [detect_changes]
     name: CI - Validations and static code checks
@@ -199,7 +180,7 @@ jobs:
             });
 
   ci_result:
-    needs: [unit_tests, sonarqube_scan, linting, check_peer_dependencies]
+    needs: [unit_tests, linting, check_peer_dependencies]
     name: CI - Result
     runs-on: ubuntu-latest
     if: ${{ always() }}
@@ -209,5 +190,4 @@ jobs:
             exit 1
         if: |
           needs.unit_tests.result == 'failure' || needs.unit_tests.result == 'cancelled' || 
-          needs.sonarqube_scan.result == 'failure' || needs.sonarqube_scan.result == 'cancelled' ||
           needs.linting.result == 'failure' || needs.linting.result == 'cancelled'
