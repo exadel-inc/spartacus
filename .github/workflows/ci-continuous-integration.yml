@@ -37,6 +37,7 @@ jobs:
     needs: [detect_changes]
     name: CI - Prepare unit test shards
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: ${{ needs.detect_changes.outputs.RUN_CI_CHECKS == 'true' }}
     outputs:
       matrix: ${{ steps.shards.outputs.matrix }}
@@ -60,6 +61,7 @@ jobs:
     needs: [detect_changes, prepare_unit_shards]
     name: CI - Unit tests (${{ matrix.shard-name }})
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     if: ${{ needs.detect_changes.outputs.RUN_CI_CHECKS == 'true' && needs.prepare_unit_shards.outputs.matrix != '{"include":[]}' }}
     strategy:
       fail-fast: false
@@ -83,6 +85,7 @@ jobs:
     needs: [detect_changes]
     name: CI - Validations and static code checks
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     if: ${{ needs.detect_changes.outputs.RUN_CI_CHECKS == 'true' }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
