@@ -17,6 +17,11 @@ export abstract class ViewConfig {
      * Configurations related to the view of the application
      */
     defaultPageSize?: number;
+    /**
+     * Sort code used on the product listing page when no `sortCode` query param is given.
+     * When not set, the backend's default sorting is used.
+     */
+    defaultSortCode?: string;
     infiniteScroll?: {
       active?: boolean;
       productLimit?: number;
