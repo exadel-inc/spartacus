@@ -186,6 +186,33 @@ describe('SearchBoxComponentService', () => {
     expect(result.products).toBeFalsy();
   });
 
+  describe('getProductResults()', () => {
+    it('should return the whole product search page', () => {
+      const productSearchPage: ProductSearchPage = {
+        products: mockSearchResults.products,
+        keywordRedirectUrl: '/redirect',
+      };
+      vi.spyOn(searchBoxService, 'getResults').mockReturnValue(
+        of(productSearchPage)
+      );
+
+      let result!: ProductSearchPage;
+      service.getProductResults(searchBoxConfig).subscribe((r) => (result = r));
+      expect(result).toEqual(productSearchPage);
+    });
+
+    it('should return an empty object when config.displayProducts = false', () => {
+      vi.spyOn(searchBoxService, 'getResults');
+
+      let result!: ProductSearchPage;
+      service
+        .getProductResults({ displayProducts: false })
+        .subscribe((r) => (result = r));
+      expect(result).toEqual({});
+      expect(searchBoxService.getResults).not.toHaveBeenCalled();
+    });
+  });
+
   describe('search result suggestions', () => {
     let result: SearchResults;
     beforeEach(() => {

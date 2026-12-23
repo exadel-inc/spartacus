@@ -270,9 +270,7 @@ export class SearchBoxComponentService {
    * Emits product search results in case when the config property `displayProducts` is true.
    * Otherwise it emits an empty object.
    */
-  protected getProductResults(
-    config: SearchBoxConfig
-  ): Observable<ProductSearchPage> {
+  getProductResults(config: SearchBoxConfig): Observable<ProductSearchPage> {
     if (config.displayProducts) {
       return this.searchService.getResults();
     } else {
