@@ -831,16 +831,21 @@ describe('ConfiguratorEffect', () => {
       expect(configEffects.updatePriceSummary$).toBeObservable(expected);
     });
 
-    it('should do nothing in case pricing is not enabled', () => {
+    it('should emit a price summary success action without calling the backend in case pricing is not enabled', () => {
       const updatePriceSummaryAction =
         new ConfiguratorActions.UpdatePriceSummary(
           productConfigurationWithoutPricing
         );
+      const updatePriceSummarySuccessAction =
+        new ConfiguratorActions.UpdatePriceSummarySuccess(
+          productConfigurationWithoutPricing
+        );
 
       actions$ = hot('-a', { a: updatePriceSummaryAction });
-      const expected = cold('--');
+      const expected = cold('-b', { b: updatePriceSummarySuccessAction });
 
       expect(configEffects.updatePriceSummary$).toBeObservable(expected);
+      expect(readPriceSummaryMock).not.toHaveBeenCalled();
     });
   });
 
