@@ -309,8 +309,12 @@ export class ConfiguratorBasicEffects {
         (action: { type: string; payload: Configurator.Configuration }) =>
           action.payload
       ),
-      filter((configuration) => configuration.pricingEnabled === true),
       mergeMap((payload) => {
+        if (payload.pricingEnabled !== true) {
+          // No backend call needed, but the success action must be emitted to
+          // reset the loading state set by UpdatePriceSummary
+          return of(new ConfiguratorActions.UpdatePriceSummarySuccess(payload));
+        }
         return this.configuratorCommonsConnector.readPriceSummary(payload).pipe(
           map((configuration: Configurator.Configuration) => {
             return new ConfiguratorActions.UpdatePriceSummarySuccess(
