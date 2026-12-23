@@ -23,6 +23,7 @@ import {
   of,
   ReplaySubject,
   Subject,
+  Subscription,
 } from 'rxjs';
 import { map, switchMap, tap, filter, take } from 'rxjs/operators';
 import {
@@ -54,6 +55,7 @@ export class SearchBoxComponentService {
   protected enableTrendingSearches: boolean = false;
   private currentQueryLength: number = 0;
   private hasKeywordRedirect: boolean = false;
+  private launchSearchPageSubscription?: Subscription;
   constructor(
     public searchService: SearchboxService,
     protected routingService: RoutingService,
@@ -84,6 +86,8 @@ export class SearchBoxComponentService {
       config.minCharactersBeforeRequest &&
       query.length < config.minCharactersBeforeRequest
     ) {
+      // No request is made, so nothing is pending: let launchSearchPage() proceed
+      this.searchCompleted.next(true);
       return;
     }
 
@@ -357,8 +361,9 @@ export class SearchBoxComponentService {
    * after waiting for all search operations to complete
    */
   launchSearchPage(query: string): void {
-    // Reset the completed state before starting new search
-    this.searchCompleted
+    // Drop a still-pending launch so it cannot navigate with a stale query
+    this.launchSearchPageSubscription?.unsubscribe();
+    this.launchSearchPageSubscription = this.searchCompleted
       .pipe(
         filter((complete) => complete), // Only proceed when true
         take(1) // Take only the first completion

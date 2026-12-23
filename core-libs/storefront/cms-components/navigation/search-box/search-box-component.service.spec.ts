@@ -156,6 +156,34 @@ describe('SearchBoxComponentService', () => {
     });
   });
 
+  it('should navigate when search() skipped the request below minCharactersBeforeRequest', () => {
+    vi.spyOn(routingService, 'go');
+
+    service.search('a', { ...searchBoxConfig, minCharactersBeforeRequest: 3 });
+    service.launchSearchPage('a');
+
+    expect(routingService.go).toHaveBeenCalledWith({
+      cxRoute: 'search',
+      params: { query: 'a' },
+    });
+  });
+
+  it('should navigate only with the latest query when an earlier launch is still pending', () => {
+    vi.spyOn(routingService, 'go');
+
+    service.search('shoes', searchBoxConfig);
+    service.launchSearchPage('shoes');
+    service.search('pants', searchBoxConfig);
+    service.launchSearchPage('pants');
+    service.searchCompleted.next(true);
+
+    expect(routingService.go).toHaveBeenCalledTimes(1);
+    expect(routingService.go).toHaveBeenCalledWith({
+      cxRoute: 'search',
+      params: { query: 'pants' },
+    });
+  });
+
   it('should get suggestions results', () => {
     vi.spyOn(searchBoxService, 'getSuggestionResults');
     service.getResults(searchBoxConfig).subscribe().unsubscribe();
