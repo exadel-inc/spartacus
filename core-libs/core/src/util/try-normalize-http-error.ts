@@ -42,9 +42,9 @@ function normalizeHttpError(
     normalizedError.url = error.url;
 
     // include backend's error details
-    if (Array.isArray(error.error.errors)) {
+    if (Array.isArray(error.error?.errors)) {
       normalizedError.details = error.error.errors;
-    } else if (typeof error.error.error === 'string') {
+    } else if (typeof error.error?.error === 'string') {
       normalizedError.details = [
         {
           type: error.error.error,
