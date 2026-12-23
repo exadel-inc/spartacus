@@ -304,6 +304,46 @@ describe('ProductListComponentService', () => {
       });
     });
 
+    describe('with configured "defaultSortCode"', () => {
+      beforeEach(() => {
+        const config = TestBed.inject(ViewConfig);
+        config.view = { ...config.view, defaultSortCode: 'price-asc' };
+      });
+
+      it('should search with the default sort code', async () => {
+        vi.useFakeTimers();
+        mockRoutingState({ params: { query: 'testQuery' } });
+
+        const subscription: Subscription = service.model$.subscribe();
+        await vi.advanceTimersByTimeAsync(0);
+        vi.useRealTimers();
+        subscription.unsubscribe();
+
+        expect(productSearchService.search).toHaveBeenCalledWith(
+          'testQuery',
+          expect.objectContaining({ sort: 'price-asc' })
+        );
+      });
+
+      it('should prefer query param "sortCode" over the default', async () => {
+        vi.useFakeTimers();
+        mockRoutingState({
+          params: { query: 'testQuery' },
+          queryParams: { sortCode: 'name-asc' },
+        });
+
+        const subscription: Subscription = service.model$.subscribe();
+        await vi.advanceTimersByTimeAsync(0);
+        vi.useRealTimers();
+        subscription.unsubscribe();
+
+        expect(productSearchService.search).toHaveBeenCalledWith(
+          'testQuery',
+          expect.objectContaining({ sort: 'name-asc' })
+        );
+      });
+    });
+
     describe('should perform search ONLY if product data does not already exist (state transfered by SSR)', () => {
       it('by default', async () => {
         vi.useFakeTimers();
