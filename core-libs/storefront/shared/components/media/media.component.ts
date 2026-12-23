@@ -78,6 +78,11 @@ export class MediaComponent implements OnChanges {
   @Input() alt: string;
 
   /**
+   * A specific title for an image. Falls back to the alt text of the media.
+   */
+  @Input() title?: string;
+
+  /**
    * set role of the image if different than what is intended (eg, role="presentation")
    */
   @Input() role: string;
