@@ -345,6 +345,38 @@ describe('MediaComponent', () => {
     expect(picture).toBeNull();
   });
 
+  describe('title', () => {
+    it('should fall back to the media alt text', () => {
+      configureTestingModule(new MockMediaService(null));
+      const { fixture, component, getMediaBasedOnHTMLElementType } =
+        createComponent();
+      getMediaBasedOnHTMLElementType.mockReturnValue({
+        src: mediaUrl,
+        alt: 'alt text',
+      });
+
+      component.ngOnChanges();
+      fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+      fixture.detectChanges();
+
+      const img = fixture.debugElement.query(By.css('img')).nativeElement;
+      expect(img.getAttribute('title')).toEqual('alt text');
+    });
+
+    (['img', 'picture'] as const).forEach((elementType) => {
+      it(`should use the title input on the ${elementType} image`, () => {
+        configureTestingModule(new MockMediaService('srcset'), true);
+        const { fixture } = createComponent(elementType);
+
+        fixture.componentRef.setInput('title', 'custom title');
+        fixture.detectChanges();
+
+        const img = fixture.debugElement.query(By.css('img')).nativeElement;
+        expect(img.getAttribute('title')).toEqual('custom title');
+      });
+    });
+  });
+
   describe('effectiveLoadingStrategy', () => {
     it('should accept fetchPriority input', () => {
       configureTestingModule(new MockMediaService(null));
