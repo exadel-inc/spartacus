@@ -76,6 +76,7 @@ export class TmsService implements OnDestroy {
 
       this.subscription.add(
         this.mapEvents(events).subscribe((event) => {
+          event = collector.map?.(event) ?? event;
           if (collectorConfig.debug) {
             this.logger.log(
               `🎤 Pushing the following event to ${tmsCollectorConfig}: `,
@@ -83,7 +84,6 @@ export class TmsService implements OnDestroy {
             );
           }
 
-          event = collector.map?.(event) ?? event;
           collector.pushEvent(
             collectorConfig,
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion

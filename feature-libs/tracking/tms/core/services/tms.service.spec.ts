@@ -3,6 +3,7 @@ import {
   createFrom,
   CxEvent,
   EventService,
+  LoggerService,
   LoginEvent,
   WindowRef,
 } from '@spartacus/core';
@@ -104,6 +105,30 @@ describe('TmsService', () => {
       tmsConfig.tagManager.aep,
       undefined,
       loginEvent
+    );
+  });
+
+  it('should log the mapped event in debug mode', () => {
+    const mappedEvent = { mapped: true };
+    const logger = TestBed.inject(LoggerService);
+    vi.spyOn(logger, 'log').mockImplementation(() => {});
+    vi.spyOn(gtmCollector, 'map').mockReturnValue(mappedEvent);
+    tmsConfig.tagManager.gtm.debug = true;
+
+    try {
+      service.collect();
+    } finally {
+      delete tmsConfig.tagManager.gtm.debug;
+    }
+
+    expect(logger.log).toHaveBeenCalledWith(
+      `🎤 Pushing the following event to gtm: `,
+      mappedEvent
+    );
+    expect(gtmCollector.pushEvent).toHaveBeenCalledWith(
+      tmsConfig.tagManager.gtm,
+      undefined,
+      mappedEvent
     );
   });
 });
