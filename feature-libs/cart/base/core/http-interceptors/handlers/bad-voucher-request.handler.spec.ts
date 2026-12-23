@@ -6,7 +6,7 @@ import {
   HttpErrorHandler,
   HttpResponseStatus,
 } from '@spartacus/core';
-import { BadVoucherRequestHandler } from './bad-voucher-request.handler';
+import { BadVoucherRequestHandler } from '../../public_api';
 
 const MockRequest = {} as HttpRequest<any>;
 
