@@ -147,4 +147,19 @@ describe('QuickOrderItemComponent', () => {
     expect(quickOrderService.getProductAdded).toHaveBeenCalled();
     expect(component.quantityControl.value).toEqual(mockEntry.quantity);
   });
+
+  it('should keep updating entry quantity after secondary product add', () => {
+    vi.spyOn(quickOrderService, 'getProductAdded').mockReturnValue(
+      mockCodeSubject
+    );
+    vi.spyOn(quickOrderService, 'updateEntryQuantity');
+    component.ngOnInit();
+    quickOrderService.setProductAdded(mockEntry.product.code);
+    component.quantityControl.setValue(6);
+
+    expect(quickOrderService.updateEntryQuantity).toHaveBeenCalledWith(
+      mockIndex,
+      6
+    );
+  });
 });
