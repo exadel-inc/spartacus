@@ -6,6 +6,7 @@ import {
 } from '@spartacus/core';
 import { OrderReturnRequestFacade, ReturnRequest } from '@spartacus/order/root';
 import { Observable, of } from 'rxjs';
+import * as publicApi from '../public_api';
 import { ReturnRequestService } from './return-request.service';
 
 const router = {
@@ -154,5 +155,9 @@ describe('ReturnRequestService', () => {
         },
       }
     );
+  });
+
+  it('should be exported in the public API', () => {
+    expect(publicApi.ReturnRequestService).toBe(ReturnRequestService);
   });
 });
