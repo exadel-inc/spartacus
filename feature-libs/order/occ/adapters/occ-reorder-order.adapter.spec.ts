@@ -11,7 +11,7 @@ import {
 } from '@spartacus/core';
 import { REORDER_ORDER_NORMALIZER } from '@spartacus/order/root';
 import { MockOccEndpointsService } from '@spartacus/core/occ/testing';
-import { OccReorderOrderAdapter } from './occ-reorder-order.adapter';
+import { OccReorderOrderAdapter } from './index';
 import {
   provideHttpClient,
   withInterceptorsFromDi,
