@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
+import { SmartEditLauncherService } from '@spartacus/smartedit/root';
 import { smartEditDecorators } from './decorators/index';
 import { SmartEditService } from './services/smart-edit.service';
 
@@ -12,7 +13,13 @@ import { SmartEditService } from './services/smart-edit.service';
   providers: [...smartEditDecorators],
 })
 export class SmartEditCoreModule {
+  protected readonly smartEditLauncherService = inject(
+    SmartEditLauncherService
+  );
+
   constructor(private smartEditService: SmartEditService) {
-    this.smartEditService.processCmsPage();
+    if (this.smartEditLauncherService.isLaunchedInSmartEdit()) {
+      this.smartEditService.processCmsPage();
+    }
   }
 }
