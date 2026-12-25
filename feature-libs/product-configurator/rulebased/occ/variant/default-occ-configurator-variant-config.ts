@@ -6,45 +6,43 @@
 
 import { OccConfig } from '@spartacus/core';
 
-export function defaultOccVariantConfiguratorConfigFactory(): OccConfig {
-  return {
-    backend: {
-      occ: {
-        endpoints: {
-          createVariantConfiguration:
-            'products/${productCode}/configurators/ccpconfigurator',
+export const defaultOccVariantConfiguratorConfig: OccConfig = {
+  backend: {
+    occ: {
+      endpoints: {
+        createVariantConfiguration:
+          'products/${productCode}/configurators/ccpconfigurator',
 
-          readVariantConfiguration: 'ccpconfigurator/${configId}',
+        readVariantConfiguration: 'ccpconfigurator/${configId}',
 
-          updateVariantConfiguration: 'ccpconfigurator/${configId}',
+        updateVariantConfiguration: 'ccpconfigurator/${configId}',
 
-          addVariantConfigurationToCart:
-            'users/${userId}/carts/${cartId}/entries/ccpconfigurator',
+        addVariantConfigurationToCart:
+          'users/${userId}/carts/${cartId}/entries/ccpconfigurator',
 
-          readVariantConfigurationForCartEntry:
-            'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator',
+        readVariantConfigurationForCartEntry:
+          'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator',
 
-          updateVariantConfigurationForCartEntry:
-            'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator',
+        updateVariantConfigurationForCartEntry:
+          'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator',
 
-          readVariantConfigurationOverviewForOrderEntry:
-            'users/${userId}/orders/${orderId}/entries/${orderEntryNumber}/ccpconfigurator/configurationOverview',
+        readVariantConfigurationOverviewForOrderEntry:
+          'users/${userId}/orders/${orderId}/entries/${orderEntryNumber}/ccpconfigurator/configurationOverview',
 
-          readVariantConfigurationOverviewForSavedCartEntry:
-            'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator/configurationOverview',
+        readVariantConfigurationOverviewForSavedCartEntry:
+          'users/${userId}/carts/${cartId}/entries/${cartEntryNumber}/ccpconfigurator/configurationOverview',
 
-          readVariantConfigurationOverviewForQuoteEntry:
-            'users/${userId}/quotes/${quoteId}/entries/${quoteEntryNumber}/ccpconfigurator/configurationOverview',
+        readVariantConfigurationOverviewForQuoteEntry:
+          'users/${userId}/quotes/${quoteId}/entries/${quoteEntryNumber}/ccpconfigurator/configurationOverview',
 
-          readVariantConfigurationPriceSummary:
-            'ccpconfigurator/${configId}/pricing',
+        readVariantConfigurationPriceSummary:
+          'ccpconfigurator/${configId}/pricing',
 
-          getVariantConfigurationOverview:
-            'ccpconfigurator/${configId}/configurationOverview',
+        getVariantConfigurationOverview:
+          'ccpconfigurator/${configId}/configurationOverview',
 
-          searchConfiguratorVariants: 'ccpconfigurator/${configId}/variants',
-        },
+        searchConfiguratorVariants: 'ccpconfigurator/${configId}/variants',
       },
     },
-  };
-}
+  },
+};
