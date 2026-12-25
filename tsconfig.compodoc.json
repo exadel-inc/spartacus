@@ -972,6 +972,15 @@
     "./core-libs/assets/**/*.*",
     "./projects/storefrontapp/**/*.*",
     "./core-libs/styles/**/*.*",
-    "./projects/vendor/**/*.*"
+    "./projects/vendor/**/*.*",
+    "./projects/storefrontapp-e2e-cypress/**/*.*",
+    "./projects/ssr-tests/**/*.*",
+    "./documentation/**/*.*",
+    "./node_modules/**/*.*",
+    "./tools/**/*.*",
+    "./scripts/**/*.*",
+    "./testing/**/*.*",
+    "**/*.spec.ts",
+    "**/*_spec.ts"
   ]
 }
