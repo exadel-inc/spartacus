@@ -228,6 +228,25 @@ describe('ProductLoadingService', () => {
 
       expect(store.dispatch).toHaveBeenCalledTimes(1);
     });
+
+    it('should retry loading a failed product on resubscribe without a reload loop', async () => {
+      const dispatchSpy = vi.spyOn(store, 'dispatch');
+      const isLoad = (action: Action) =>
+        action.type === ProductActions.LOAD_PRODUCT;
+
+      const product$ = service.get('productCode', ['']);
+      const subscription = product$.subscribe();
+      await firstValueFrom(timer(0));
+      store.dispatch(new ProductActions.LoadProductFail('productCode', {}));
+      await firstValueFrom(timer(0));
+      subscription.unsubscribe();
+
+      expect(dispatchSpy.mock.calls.filter(([a]) => isLoad(a)).length).toBe(1);
+
+      await firstValueFrom(product$.pipe(delay(0)));
+
+      expect(dispatchSpy.mock.calls.filter(([a]) => isLoad(a)).length).toBe(2);
+    });
   });
 
   describe('getMaxAgeTrigger', () => {
