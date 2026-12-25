@@ -11,6 +11,7 @@ import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
   CmsProductReferencesComponent,
+  FeatureToggles,
   FeaturesConfigModule,
   MockTranslatePipe,
   Product,
@@ -249,7 +250,7 @@ describe('ProductReferencesComponent', () => {
     const priceElement = fixture.debugElement.query(
       By.css('a:last-child .price')
     ).nativeElement;
-    expect(priceElement.textContent).toEqual('$200.00');
+    expect(priceElement.textContent.trim()).toEqual('$200.00');
 
     const productImage = fixture.debugElement.query(
       By.css('a:first-child cx-media')
@@ -266,5 +267,39 @@ describe('ProductReferencesComponent', () => {
       By.css('cx-carousel-scrolling')
     );
     expect(carouselScrollingComponent).toBeTruthy();
+  });
+
+  describe('displayProductTitles and displayProductPrices', () => {
+    const originalData$ = MockCmsProductCarouselComponent.data$;
+
+    beforeEach(() => {
+      MockCmsProductCarouselComponent.data$ = of({
+        ...mockComponentData,
+        displayProductTitles: 'false',
+        displayProductPrices: 'false',
+      });
+      fixture = TestBed.createComponent(ProductReferencesComponent);
+    });
+
+    afterEach(() => {
+      MockCmsProductCarouselComponent.data$ = originalData$;
+    });
+
+    it('should hide titles and prices when disabled in CMS', () => {
+      TestBed.inject(FeatureToggles).productReferencesDisplayFlags = true;
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.queryAll(By.css('a')).length).toBe(2);
+      expect(fixture.debugElement.query(By.css('a h4'))).toBeNull();
+      expect(fixture.debugElement.query(By.css('a .price'))).toBeNull();
+    });
+
+    it('should ignore CMS flags when productReferencesDisplayFlags is disabled', () => {
+      TestBed.inject(FeatureToggles).productReferencesDisplayFlags = false;
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.queryAll(By.css('a h4')).length).toBe(2);
+      expect(fixture.debugElement.queryAll(By.css('a .price')).length).toBe(2);
+    });
   });
 });

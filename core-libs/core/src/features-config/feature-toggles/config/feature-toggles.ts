@@ -1024,6 +1024,13 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * When enabled, `ProductReferencesComponent` respects the CMS component properties
+   * `displayProductTitles` and `displayProductPrices`, hiding the product title or price
+   * of each reference when the corresponding property is set to `false`.
+   */
+  productReferencesDisplayFlags?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1134,4 +1141,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  productReferencesDisplayFlags: false,
 };

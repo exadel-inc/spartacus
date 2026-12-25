@@ -8,11 +8,13 @@ import { AsyncPipe, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   TrackByFunction,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   CmsProductReferencesComponent,
+  FeatureToggles,
   isNotNullable,
   Product,
   ProductReference,
@@ -40,6 +42,8 @@ import { CurrentProductService } from '../../current-product.service';
   ],
 })
 export class ProductReferencesComponent {
+  private featureToggles = inject(FeatureToggles);
+
   constructor(
     protected cmsComponentData: CmsComponentData<CmsProductReferencesComponent>,
     protected currentProductService: CurrentProductService,
@@ -66,6 +70,25 @@ export class ProductReferencesComponent {
    */
   get title$(): Observable<string | undefined> {
     return this.componentData$.pipe(map((data) => data?.title));
+  }
+
+  /**
+   * Emits whether product titles and prices should be displayed,
+   * based on the CMS component properties `displayProductTitles` and `displayProductPrices`.
+   */
+  display$: Observable<{ titles: boolean; prices: boolean }> =
+    this.componentData$.pipe(
+      map((data) => ({
+        titles: this.isDisplayed(data.displayProductTitles),
+        prices: this.isDisplayed(data.displayProductPrices),
+      }))
+    );
+
+  protected isDisplayed(flag?: string | boolean): boolean {
+    return (
+      !this.featureToggles.productReferencesDisplayFlags ||
+      String(flag) !== 'false'
+    );
   }
 
   /**
