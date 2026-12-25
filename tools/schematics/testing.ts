@@ -153,7 +153,12 @@ function publishPackage(packagePath: string): Promise<PackagePublishingResult> {
       fs.readFileSync(packagePath, 'utf-8')
     );
     const directory = path.dirname(packagePath);
-    const command = `cd ${directory} && npm publish --registry=${verdaccioRegistryUrl} --tag=latest --color always`;
+    const { name, version } = packageJsonContent;
+    // npm publish accepts a single tag, so the `next` tag is added separately.
+    // It lets migrations of `-next.x` versions be tested against verdaccio.
+    const command =
+      `cd ${directory} && npm publish --registry=${verdaccioRegistryUrl} --tag=latest --color always` +
+      ` && npm dist-tag add ${name}@${version} next --registry=${verdaccioRegistryUrl}`;
     exec(command, {}, (error, stdout, stderr) => {
       if (error) {
         reject({
