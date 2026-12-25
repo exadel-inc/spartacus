@@ -10,6 +10,7 @@ export * from './connectors/index';
 export * from './event/index';
 export * from './facade/index';
 export * from './guards/index';
+export * from './http-interceptors/index';
 export * from './services/index';
 export * from './store/actions/index';
 export * from './store/effects/multi-cart-effect.service';

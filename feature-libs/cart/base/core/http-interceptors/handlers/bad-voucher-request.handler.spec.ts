@@ -6,6 +6,7 @@ import {
   HttpErrorHandler,
   HttpResponseStatus,
 } from '@spartacus/core';
+import * as publicApi from '../../public_api';
 import { BadVoucherRequestHandler } from './bad-voucher-request.handler';
 
 const MockRequest = {} as HttpRequest<any>;
@@ -127,5 +128,9 @@ describe('BadVoucherRequestHandler', () => {
       { key: 'httpHandlers.voucherExceeded' },
       GlobalMessageType.MSG_TYPE_ERROR
     );
+  });
+
+  it('should be exported in the public API', () => {
+    expect(publicApi.BadVoucherRequestHandler).toBe(BadVoucherRequestHandler);
   });
 });

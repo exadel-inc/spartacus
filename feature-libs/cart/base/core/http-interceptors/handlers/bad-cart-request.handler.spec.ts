@@ -6,6 +6,7 @@ import {
   HttpErrorHandler,
   HttpResponseStatus,
 } from '@spartacus/core';
+import * as publicApi from '../../public_api';
 import { BadCartRequestHandler } from './bad-cart-request.handler';
 
 const MockRequest = {} as HttpRequest<any>;
@@ -150,5 +151,9 @@ describe('BadCartRequestHandler', () => {
   it('should not handle bad cart error for selective cart', () => {
     service.handleError(MockRequest, MockCartNotFoundResponseForSelectiveCart);
     expect(globalMessageService.add).not.toHaveBeenCalled();
+  });
+
+  it('should be exported in the public API', () => {
+    expect(publicApi.BadCartRequestHandler).toBe(BadCartRequestHandler);
   });
 });
