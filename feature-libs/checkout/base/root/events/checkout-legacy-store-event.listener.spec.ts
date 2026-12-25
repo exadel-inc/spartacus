@@ -10,6 +10,7 @@ import {
 } from '@spartacus/core';
 import { Subject } from 'rxjs';
 import { CheckoutLegacyStoreEventListener } from './checkout-legacy-store-event.listener';
+import * as publicApi from '../public_api';
 
 const mockEventStream$ = new Subject<CxEvent>();
 const mockUserId = 'testUserId';
@@ -21,6 +22,12 @@ class MockEventService implements Partial<EventService> {
 
 describe(`CheckoutLegacyStoreEventListener`, () => {
   let store: MockStore;
+
+  it('should be exported from the public API', () => {
+    expect(publicApi.CheckoutLegacyStoreEventListener).toBe(
+      CheckoutLegacyStoreEventListener
+    );
+  });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
