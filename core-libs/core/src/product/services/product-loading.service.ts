@@ -103,9 +103,12 @@ export class ProductLoadingService {
       select(
         ProductSelectors.getSelectedProductStateFactory(productCode, scope)
       ),
+      // a failed load is retried only on (re)subscription, to avoid a reload loop
       map(
-        (productState) =>
-          !productState.loading && !productState.success && !productState.error
+        (productState, index) =>
+          !productState.loading &&
+          !productState.success &&
+          (index === 0 || !productState.error)
       ),
       distinctUntilChanged(),
       filter((x) => x)
