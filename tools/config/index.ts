@@ -10,13 +10,15 @@
  * Currently:
  * - sets paths in tsconfig files
  * - manage dependencies and their versions in libraries
+ * - align dependencies versions in other package.json files with root package.json
  */
 
 import { execSync } from 'child_process';
 import { Command } from 'commander';
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { globSync } from 'glob';
 import { chalk } from '../chalk';
+import { alignVersions } from './align-versions';
 import { checkLockFiles } from './check-lock-files';
 import { NG_PACKAGE_JSON, PACKAGE_JSON } from './const';
 import { manageDependencies } from './manage-dependencies';
@@ -324,6 +326,52 @@ function syncAiMigrationVersion(): void {
   }
 }
 
+/**
+ * Aligns dependencies versions in all `package.json` files that are not
+ * libraries (e.g. e2e projects, tools, GitHub actions) with the root `package.json`.
+ * Lock files living next to updated files are regenerated.
+ * Runs only in fix mode (`config:update`).
+ */
+function alignOtherPackageJsonVersions(): void {
+  if (!options.fix) {
+    return;
+  }
+  reportProgress(
+    `Aligning packages versions in other ${PACKAGE_JSON} files with root ${PACKAGE_JSON}`
+  );
+  const rootPackageJson: PackageJson = readJsonFile(PACKAGE_JSON);
+  const paths = globSync(`**/${PACKAGE_JSON}`, {
+    dot: true,
+    ignore: [
+      PACKAGE_JSON,
+      '**/node_modules/**',
+      'dist/**',
+      '**/fixtures/**',
+      ...librariesPaths,
+    ],
+  }).sort();
+  let updated = false;
+  paths.forEach((path) => {
+    const packageJson: PackageJson = readJsonFile(path);
+    if (alignVersions(rootPackageJson, packageJson).length === 0) {
+      return;
+    }
+    updated = true;
+    writeFileSync(path, `${JSON.stringify(packageJson, null, 2)}\n`);
+    const directory = path.substring(0, path.length - PACKAGE_JSON.length);
+    if (existsSync(`${directory}package-lock.json`)) {
+      execSync('npm install --package-lock-only --ignore-scripts', {
+        cwd: directory,
+        stdio: 'inherit',
+      });
+    }
+    logUpdatedFile(path);
+  });
+  if (!updated) {
+    success();
+  }
+}
+
 // Run the cheap lock-file check first so a PR that forgot to update its
 // `package-lock.json` fails fast, without waiting for the slower dependency,
 // tsconfig and `generate:deps` steps below.
@@ -337,6 +385,7 @@ manageDependencies(repository, options);
 // Keep it after dependencies, because fixes from deps might might result in different tsconfig files
 manageTsConfigs(repository, options);
 syncAiMigrationVersion();
+alignOtherPackageJsonVersions();
 
 if (options.generateDeps) {
   // re-generate dependencies.json file.
