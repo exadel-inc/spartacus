@@ -208,6 +208,19 @@ describe('ComponentWrapperDirective', () => {
         );
       });
 
+      it('should use typeCode as type when flexType is not provided', () => {
+        component.component = {
+          typeCode: 'CMSTestComponent',
+          uid: 'test_uid',
+        };
+        fixture.detectChanges();
+        const testComponentInstance = <TestComponent>(
+          fixture.debugElement.children[0].componentInstance
+        );
+        expect(testComponentInstance.cmsData.uid).toEqual('test_uid');
+        expect(testComponentInstance.testService).toEqual('testValue');
+      });
+
       describe('events', () => {
         it('should dispatch ComponentCreateEvent on creation', () => {
           vi.spyOn(eventService, 'dispatch');

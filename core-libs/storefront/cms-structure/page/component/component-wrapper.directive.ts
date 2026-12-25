@@ -53,6 +53,12 @@ export class ComponentWrapperDirective implements OnInit, OnDestroy {
 
   private launcherResource?: Subscription;
 
+  private get componentType(): string {
+    return (
+      this.cxComponentWrapper.flexType ?? this.cxComponentWrapper.typeCode ?? ''
+    );
+  }
+
   constructor(
     protected vcr: ViewContainerRef,
     protected cmsComponentsService: CmsComponentsService,
@@ -66,13 +72,9 @@ export class ComponentWrapperDirective implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.cmsComponentsService
-      .determineMappings([this.cxComponentWrapper.flexType ?? ''])
+      .determineMappings([this.componentType])
       .subscribe(() => {
-        if (
-          this.cmsComponentsService.shouldRender(
-            this.cxComponentWrapper.flexType ?? ''
-          )
-        ) {
+        if (this.cmsComponentsService.shouldRender(this.componentType)) {
           this.launchComponent();
         }
       });
@@ -80,7 +82,7 @@ export class ComponentWrapperDirective implements OnInit, OnDestroy {
 
   private launchComponent() {
     const componentMapping = this.cmsComponentsService.getMapping(
-      this.cxComponentWrapper.flexType ?? ''
+      this.componentType
     );
 
     if (!componentMapping) {
@@ -92,13 +94,11 @@ export class ComponentWrapperDirective implements OnInit, OnDestroy {
         componentMapping,
         this.vcr,
         this.cmsInjector.getInjector(
-          this.cxComponentWrapper.flexType ?? '',
+          this.componentType,
           this.cxComponentWrapper.uid ?? '',
           this.injector
         ),
-        this.cmsComponentsService.getModule(
-          this.cxComponentWrapper.flexType ?? ''
-        )
+        this.cmsComponentsService.getModule(this.componentType)
       )
       ?.pipe(
         filter(isNotUndefined),
