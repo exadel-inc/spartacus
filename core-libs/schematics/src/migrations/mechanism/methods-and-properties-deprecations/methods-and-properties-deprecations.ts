@@ -35,9 +35,10 @@ export function migrateMethodPropertiesDeprecation(
           sourcePath,
           source,
           data.deprecatedNode,
-          data.comment
-            ? `${data.comment}\n`
-            : `${buildMethodComment(data.deprecatedNode, data.newNode)}\n`
+          `${addTodoPrefix(
+            data.comment ??
+              buildMethodComment(data.deprecatedNode, data.newNode)
+          )}\n`
         );
         commitChanges(tree, sourcePath, changes, InsertDirection.RIGHT);
       }
@@ -51,8 +52,13 @@ export function buildMethodComment(
   oldApiMethod: string,
   newApiMethod?: string
 ): string {
-  const comment = `// ${TODO_SPARTACUS} '${oldApiMethod}' has been removed.`;
+  const comment = `'${oldApiMethod}' has been removed.`;
   return newApiMethod
     ? `${comment} Please try using '${newApiMethod}' instead.`
     : comment;
+}
+
+function addTodoPrefix(comment: string): string {
+  const prefix = `// ${TODO_SPARTACUS}`;
+  return comment.startsWith(prefix) ? comment : `${prefix} ${comment}`;
 }

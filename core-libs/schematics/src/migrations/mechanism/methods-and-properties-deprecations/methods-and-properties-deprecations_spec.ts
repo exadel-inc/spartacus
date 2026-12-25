@@ -231,10 +231,10 @@ describe('updateCmsComponentState migration', () => {
 
     const content = appTree.readContent('/src/index.ts');
     const regex = new RegExp(
-      buildMethodComment(
+      `// TODO:Spartacus - ${buildMethodComment(
         GET_COMPONENT_STATE_OLD_API,
         GET_COMPONENTS_STATE_NEW_API
-      ),
+      )}`,
       'g'
     );
     const commentOccurrences = (content.match(regex) ?? []).length;
@@ -253,6 +253,8 @@ describe('updateCmsComponentState migration', () => {
     );
     const commentOccurrences = (content.match(regex) ?? []).length;
     expect(commentOccurrences).toEqual(3);
+    // the comment is already prefixed in the migration data, so the prefix must not be duplicated
+    expect(content).not.toContain('TODO:Spartacus - // TODO:Spartacus');
   });
 
   it('componentStateSelectorFactory', async () => {
