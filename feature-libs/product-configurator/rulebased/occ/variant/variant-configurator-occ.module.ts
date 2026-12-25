@@ -6,7 +6,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ConfigModule } from '@spartacus/core';
+import { provideDefaultConfig } from '@spartacus/core';
 import { RulebasedConfiguratorConnector } from '../../core/connectors/rulebased-configurator.connector';
 import { OccConfiguratorVariantAddToCartSerializer } from './converters/occ-configurator-variant-add-to-cart-serializer';
 import { OccConfiguratorVariantNormalizer } from './converters/occ-configurator-variant-normalizer';
@@ -15,7 +15,7 @@ import { OccConfiguratorVariantPriceSummaryNormalizer } from './converters/occ-c
 import { OccConfiguratorVariantPriceNormalizer } from './converters/occ-configurator-variant-price-normalizer';
 import { OccConfiguratorVariantSerializer } from './converters/occ-configurator-variant-serializer';
 import { OccConfiguratorVariantUpdateCartEntrySerializer } from './converters/occ-configurator-variant-update-cart-entry-serializer';
-import { defaultOccVariantConfiguratorConfigFactory } from './default-occ-configurator-variant-config';
+import { defaultOccVariantConfiguratorConfig } from './default-occ-configurator-variant-config';
 import { VariantConfiguratorOccAdapter } from './variant-configurator-occ.adapter';
 import {
   VARIANT_CONFIGURATOR_ADD_TO_CART_SERIALIZER,
@@ -30,11 +30,9 @@ import {
 import { OccConfiguratorVariantOverviewSerializer } from './converters/occ-configurator-variant-overview-serializer';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    ConfigModule.withConfigFactory(defaultOccVariantConfiguratorConfigFactory),
-  ],
+  imports: [CommonModule],
   providers: [
+    provideDefaultConfig(defaultOccVariantConfiguratorConfig),
     {
       provide: RulebasedConfiguratorConnector.CONFIGURATOR_ADAPTER_LIST,
       useClass: VariantConfiguratorOccAdapter,

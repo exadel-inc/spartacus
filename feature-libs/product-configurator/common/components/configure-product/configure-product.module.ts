@@ -7,7 +7,12 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ConfigModule, I18nModule, UrlModule } from '@spartacus/core';
+import {
+  CmsConfig,
+  I18nModule,
+  provideDefaultConfig,
+  UrlModule,
+} from '@spartacus/core';
 import {
   BtnLikeLinkModule,
   IconModule,
@@ -21,13 +26,6 @@ import { ConfigureProductComponent } from './configure-product.component';
   imports: [
     CommonModule,
     RouterModule,
-    ConfigModule.withConfig({
-      cmsComponents: {
-        ConfigureProductComponent: {
-          component: ConfigureProductComponent,
-        },
-      },
-    }),
     UrlModule,
     I18nModule,
     IconModule,
@@ -35,6 +33,13 @@ import { ConfigureProductComponent } from './configure-product.component';
     ConfigureProductComponent,
   ],
   providers: [
+    provideDefaultConfig(<CmsConfig>{
+      cmsComponents: {
+        ConfigureProductComponent: {
+          component: ConfigureProductComponent,
+        },
+      },
+    }),
     provideOutlet({
       id: ProductListOutlets.ITEM_ACTIONS,
       position: OutletPosition.AFTER,

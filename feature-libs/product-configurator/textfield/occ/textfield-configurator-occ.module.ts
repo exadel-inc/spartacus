@@ -6,7 +6,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ConfigModule } from '@spartacus/core';
+import { provideDefaultConfig } from '@spartacus/core';
 import { ConfiguratorTextfieldAdapter } from '../core/connectors/configurator-textfield.adapter';
 import {
   CONFIGURATION_TEXTFIELD_ADD_TO_CART_SERIALIZER,
@@ -16,18 +16,13 @@ import {
 import { OccConfiguratorTextfieldAddToCartSerializer } from './converters/occ-configurator-textfield-add-to-cart-serializer';
 import { OccConfiguratorTextfieldNormalizer } from './converters/occ-configurator-textfield-normalizer';
 import { OccConfiguratorTextfieldUpdateCartEntrySerializer } from './converters/occ-configurator-textfield-update-cart-entry-serializer';
-import { defaultOccConfiguratorTextfieldConfigFactory } from './default-occ-configurator-textfield-config';
+import { defaultOccConfiguratorTextfieldConfig } from './default-occ-configurator-textfield-config';
 import { OccConfiguratorTextfieldAdapter } from './occ-configurator-textfield.adapter';
 
 @NgModule({
-  imports: [
-    CommonModule,
-
-    ConfigModule.withConfigFactory(
-      defaultOccConfiguratorTextfieldConfigFactory
-    ),
-  ],
+  imports: [CommonModule],
   providers: [
+    provideDefaultConfig(defaultOccConfiguratorTextfieldConfig),
     {
       provide: ConfiguratorTextfieldAdapter,
       useClass: OccConfiguratorTextfieldAdapter,
