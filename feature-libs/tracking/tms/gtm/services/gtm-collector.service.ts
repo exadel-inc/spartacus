@@ -60,4 +60,12 @@ export class GtmCollectorService implements TmsCollector {
     const dataLayerProperty = config.dataLayerProperty ?? 'dataLayer';
     windowObject[dataLayerProperty].push(event);
   }
+
+  /**
+   * Adds the `event` key (the type of the given `CxEvent`), which Google Tag Manager triggers use.
+   */
+  map<T extends CxEvent>(event: T): T | object {
+    const eventType = (event.constructor as typeof CxEvent).type;
+    return { ...event, event: eventType };
+  }
 }
