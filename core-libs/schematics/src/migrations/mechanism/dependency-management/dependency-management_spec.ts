@@ -193,6 +193,44 @@ describe('dependency management migrations', () => {
         expect(packageJson.dependencies[SPARTACUS_CORE]).toBeTruthy();
         expect(packageJson.dependencies[SPARTACUS_STOREFRONTLIB]).toBeTruthy();
       });
+
+      it('should add cross spartacus peer deps with the exact version when "core" has no modifier', async () => {
+        await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+
+        const packageJson = JSON.parse(appTree.readContent('/package.json'));
+
+        expect(packageJson.dependencies[SPARTACUS_USER]).toEqual(
+          collectedDependencies[SPARTACUS_ORGANIZATION][SPARTACUS_USER]
+        );
+      });
+    });
+
+    ['^', '~'].forEach((modifier) => {
+      describe(`when "core" uses the "${modifier}" modifier`, () => {
+        beforeEach(() => {
+          writeFile(
+            host,
+            '/package.json',
+            JSON.stringify({
+              name: 'xxx',
+              version: '3.0.0',
+              dependencies: {
+                [SPARTACUS_CORE]: `${modifier}3.0.0`,
+                [SPARTACUS_ORGANIZATION]: `${modifier}3.0.0`,
+              },
+            })
+          );
+        });
+        it('should add cross spartacus peer deps with the same modifier', async () => {
+          await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+
+          const packageJson = JSON.parse(appTree.readContent('/package.json'));
+
+          expect(packageJson.dependencies[SPARTACUS_USER]).toEqual(
+            `${modifier}${collectedDependencies[SPARTACUS_ORGANIZATION][SPARTACUS_USER]}`
+          );
+        });
+      });
     });
 
     describe('when deps other than "core" are present', () => {

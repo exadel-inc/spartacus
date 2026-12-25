@@ -14,12 +14,14 @@ import {
 import { NodeDependency } from '@schematics/angular/utility/dependencies';
 import collectedDependencies from '../../../dependencies.json';
 import {
+  SPARTACUS_CORE,
   SPARTACUS_SCHEMATICS,
   SPARTACUS_SCOPE,
 } from '../../../shared/libs-constants';
 import { analyzeCrossLibraryDependenciesByLibraries } from '../../../shared/utils/dependency-utils';
 import { installPackageJsonDependencies } from '../../../shared/utils/lib-utils';
 import {
+  cleanSemverVersion,
   createDependencies,
   readPackageJson,
   updatePackageJsonDependencies,
@@ -44,7 +46,8 @@ export function migrateDependencies(
 
   const dependencies = createSpartacusLibraryDependencies(
     allSpartacusDeps,
-    installedLibs
+    installedLibs,
+    getVersionModifier(packageJson.dependencies[SPARTACUS_CORE])
   )
     .filter((d) => d.name !== SPARTACUS_SCHEMATICS)
     .sort((d1, d2) => d1.name.localeCompare(d2.name));
@@ -74,7 +77,8 @@ function collectSpartacusLibraryDependencies(packageJson: any): {
 
 function createSpartacusLibraryDependencies(
   allSpartacusLibraries: string[],
-  skipScopes: string[]
+  skipScopes: string[],
+  spartacusVersionModifier: string
 ): NodeDependency[] {
   const dependenciesToAdd: NodeDependency[] = [];
 
@@ -90,6 +94,11 @@ function createSpartacusLibraryDependencies(
 
     // ensure no duplicates are created
     newDependencies.forEach((newDependency) => {
+      if (newDependency.name.startsWith(SPARTACUS_SCOPE)) {
+        newDependency.version = `${spartacusVersionModifier}${cleanSemverVersion(
+          newDependency.version
+        )}`;
+      }
       if (
         !dependenciesToAdd.some(
           (existingDependency) => existingDependency.name === newDependency.name
@@ -101,6 +110,14 @@ function createSpartacusLibraryDependencies(
   }
 
   return dependenciesToAdd;
+}
+
+/**
+ * Returns the semver modifier (`^` or `~`) of the given version,
+ * or an empty string for an exact version.
+ */
+function getVersionModifier(version: string | undefined): string {
+  return version?.match(/^[\^~]/)?.[0] ?? '';
 }
 
 function checkAndLogRemovedDependencies(
