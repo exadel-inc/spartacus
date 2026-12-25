@@ -78,4 +78,15 @@ describe('GtmCollectorService', () => {
       expect(windowObject.dataLayer[1]).toEqual(event);
     });
   });
+
+  describe('map', () => {
+    it('should add the event type as the event key', () => {
+      const event = new LoginEvent();
+
+      expect(service.map(event)).toEqual({
+        ...event,
+        event: 'LoginEvent',
+      });
+    });
+  });
 });
