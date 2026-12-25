@@ -47,6 +47,7 @@ Before running the main script, please ensure that:
 - `ANGULAR_CLI_VERSION` variable is set properly in the `config.sh` file (it must meet project's `package.json` `@angular/cli` version requirement)
 - `OCC_PREFIX` variable is set to proper value (depends on backend version)
 - `ADD_B2B_LIBS` variable is set to true in case you want to add b2b libs (`setup` and `organization` as for `3.0.0-next.1`) to the output apps
+  > **Warning:** B2B and B2C cannot be deployed simultaneously in the same instance. Setting `ADD_B2B_LIBS=true` makes the output apps B2B-only: the B2B libraries are added to every generated app, which then sends B2B-specific parameters (such as `orgUnits`) in its API calls. A B2C storefront does not allow these calls, so it cannot be used to check out products. To work with a B2C storefront, keep `ADD_B2B_LIBS=false` and install B2B into a separate instance.
 - `ADD_PRODUCT_CONFIGURATOR` variable is set to true in case you want to add the product-configurator libs to the output apps
 - adjust any other variables available in the `config.default.sh` if needed (by setting them up in the `config.sh`)
 
