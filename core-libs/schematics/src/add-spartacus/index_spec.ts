@@ -136,6 +136,19 @@ describe('add-spartacus', () => {
       });
     });
 
+    it('should enable vendor source maps in the development build configuration', async () => {
+      const angularJson = JSON.parse(tree.readContent('/angular.json'));
+      const configurations =
+        angularJson.projects['schematics-test'].architect.build.configurations;
+
+      expect(configurations.development.sourceMap).toEqual({
+        scripts: true,
+        styles: true,
+        vendor: true,
+      });
+      expect(configurations.production.sourceMap).toBeUndefined();
+    });
+
     it('Import Spartacus styles to styles.scss', async () => {
       const stylesFile = tree.readContent(
         '/projects/schematics-test/src/styles.scss'
