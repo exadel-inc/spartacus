@@ -1,6 +1,6 @@
 import { ElementRef, QueryList } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ConfiguratorGroupMenuService } from './configurator-group-menu.component.service';
+import { ConfiguratorGroupMenuService } from '../../public_api';
 
 function createElement(id: string): HTMLElement {
   const element = document.createElement('button');
