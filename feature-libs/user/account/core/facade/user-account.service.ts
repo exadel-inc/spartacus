@@ -4,12 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { ActionsSubject } from '@ngrx/store';
 import {
   LoginEvent,
   LogoutEvent,
   Query,
   QueryService,
+  UserActions,
   UserIdService,
 } from '@spartacus/core';
 import {
@@ -18,18 +20,34 @@ import {
   UserAccountFacade,
 } from '@spartacus/user/account/root';
 import { Observable } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { filter, switchMap } from 'rxjs/operators';
 import { UserAccountConnector } from '../connectors/user-account.connector';
 
 @Injectable()
 export class UserAccountService implements UserAccountFacade {
+  protected actionsSubject = inject(ActionsSubject);
+
+  /**
+   * Successful address changes can modify the user's default address,
+   * so the user details need to be reloaded after them.
+   */
+  protected userAddressChanged$ = this.actionsSubject.pipe(
+    filter((action) =>
+      [
+        UserActions.ADD_USER_ADDRESS_SUCCESS,
+        UserActions.UPDATE_USER_ADDRESS_SUCCESS,
+        UserActions.DELETE_USER_ADDRESS_SUCCESS,
+      ].includes(action.type)
+    )
+  );
+
   protected userQuery: Query<User> = this.query.create(
     () =>
       this.userIdService
         .takeUserId(true)
         .pipe(switchMap((userId) => this.userAccountConnector.get(userId))),
     {
-      reloadOn: [UserAccountChangedEvent],
+      reloadOn: [UserAccountChangedEvent, this.userAddressChanged$],
       resetOn: [LoginEvent, LogoutEvent],
     }
   );
