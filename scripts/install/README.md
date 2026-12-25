@@ -98,6 +98,22 @@ Instead of building the libraries from source, the build process will just pull 
 ./run.sh install_npm
 ```
 
+### Forcing an exact Spartacus version
+
+Setting `SPARTACUS_VERSION='3.0.0'` in `config.sh` only selects the version of the installation schematics. The `package.json` files of the generated apps still list the Spartacus libraries with `^` or `~` version ranges, so npm may install newer minor or patch versions (for example `3.0.x` instead of `3.0.0`).
+
+If you need exactly one version everywhere, pin the libraries after the installation. Run the following from the script's root directory, using your `$BASE_DIR` and app names:
+
+```bash
+for app in csr ssr ssr-pwa; do
+  ( cd "${BASE_DIR}/apps/${app}" && \
+    sed -i -E 's/"(@spartacus\/[^"]+)": "[~^]/"\1": "/' package.json && \
+    npm install )
+done
+```
+
+This removes the `^` and `~` prefixes from every `@spartacus/*` dependency and reinstalls, so the versions in `package.json` and `package-lock.json` are exact. Skip the apps you did not install (the ones with no port set in `config.sh`). On macOS, use `sed -i ''` instead of `sed -i`.
+
 ## Chaining commands
 
 You can chain commands using `+`. The main use case for this is to install and start Spartacus in one command:
