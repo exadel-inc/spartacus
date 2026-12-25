@@ -199,6 +199,22 @@ describe('AuthHttpHeaderService', () => {
         service.shouldCatchError(new HttpRequest('GET', 'some-server/auth'))
       ).toBe(false);
     });
+
+    it('should return true for non site-contextual occ urls', () => {
+      vi.spyOn(
+        TestBed.inject(OccEndpointsService),
+        'getBaseUrl'
+      ).mockImplementation((properties) =>
+        properties?.baseSite === false
+          ? 'some-server/occ'
+          : 'some-server/occ/electronics'
+      );
+      expect(
+        service.shouldCatchError(
+          new HttpRequest('GET', 'some-server/occ/basesites')
+        )
+      ).toBe(true);
+    });
   });
 
   describe('alterRequest', () => {

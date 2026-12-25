@@ -171,9 +171,12 @@ export class AuthHttpHeaderService implements OnDestroy {
 
   /**
    * Checks if request should be handled by this service (if it's OCC call).
+   * Non site-contextual OCC endpoints (e.g. `baseSites`) are also handled.
    */
   public shouldCatchError(request: HttpRequest<any>): boolean {
-    return this.isOccUrl(request.url);
+    return request.url.includes(
+      this.occEndpoints.getBaseUrl({ baseSite: false })
+    );
   }
 
   public shouldAddAuthorizationHeader(request: HttpRequest<any>): boolean {
