@@ -19,6 +19,10 @@ export abstract class StoreFinderConfig {
     selectedMarkerScale?: number;
     radius?: number;
     mapId?: string;
+    /**
+     * Controls how the map handles touch and scroll gestures. Defaults to `'greedy'`.
+     */
+    gestureHandling?: 'cooperative' | 'greedy' | 'none' | 'auto';
   };
 }
 

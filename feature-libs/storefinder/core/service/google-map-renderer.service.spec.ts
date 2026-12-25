@@ -512,6 +512,27 @@ describe('GoogleMapRendererService', () => {
     expect(mapInstances[0].mapProp.mapId).toBeUndefined();
   });
 
+  it('should use greedy gesture handling by default', async () => {
+    setApiKey(MOCK_MAPS_API_KEY);
+
+    googleMapRendererService.renderMap(mapDomElement, locations, selectedIndex);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(mapInstances[0].mapProp.gestureHandling).toBe('greedy');
+  });
+
+  it('should use the configured gesture handling', async () => {
+    setApiKey(MOCK_MAPS_API_KEY);
+    if (config.googleMaps) {
+      config.googleMaps.gestureHandling = 'cooperative';
+    }
+
+    googleMapRendererService.renderMap(mapDomElement, locations, selectedIndex);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(mapInstances[0].mapProp.gestureHandling).toBe('cooperative');
+  });
+
   describe('centerMap', () => {
     async function renderAndGetMap(): Promise<any> {
       setApiKey(MOCK_MAPS_API_KEY);

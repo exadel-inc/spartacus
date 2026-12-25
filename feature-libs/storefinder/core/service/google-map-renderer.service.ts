@@ -176,14 +176,11 @@ export class GoogleMapRendererService {
     mapElement: HTMLElement,
     mapCenter?: google.maps.LatLng
   ): void {
-    type GestureHandlingOptions = 'cooperative' | 'greedy' | 'none' | 'auto';
-    const gestureOption: GestureHandlingOptions = 'greedy';
-
     const mapProp = {
       center: mapCenter,
       zoom: this.config.googleMaps?.scale,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
-      gestureHandling: gestureOption,
+      gestureHandling: this.config.googleMaps?.gestureHandling ?? 'greedy',
       // Advanced markers only render on a map that has a `mapId`.
       ...(this.featureToggles.useAdvancedGoogleMarkers
         ? { mapId: this.config.googleMaps?.mapId }
