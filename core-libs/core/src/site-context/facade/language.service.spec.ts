@@ -2,7 +2,8 @@ import { inject, TestBed } from '@angular/core/testing';
 import { EffectsModule } from '@ngrx/effects';
 import { Store, StoreModule } from '@ngrx/store';
 import { SiteContextConfig } from '@spartacus/core';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
+import { LoggerService } from '../../logger';
 import { Language } from '../../model/misc.model';
 import { SiteConnector } from '../connectors/site.connector';
 import { SiteContextActions } from '../store/actions/index';
@@ -70,6 +71,33 @@ describe('LanguageService', () => {
     vi.spyOn(store, 'pipe').mockReturnValueOnce(of(mockLanguages));
     service.getAll().subscribe((results) => {
       expect(results).toEqual(mockLanguages);
+    });
+  });
+
+  describe('getAll', () => {
+    it('should warn when some languages are missing in the context config', async () => {
+      const logger = TestBed.inject(LoggerService);
+      vi.spyOn(logger, 'warn');
+      store.dispatch(
+        new SiteContextActions.LoadLanguagesSuccess([
+          ...mockLanguages,
+          { active: true, isocode: 'de', name: 'German' },
+        ])
+      );
+      await firstValueFrom(service.getAll());
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining('`context.language` config: de.')
+      );
+    });
+
+    it('should not warn when all languages are in the context config', async () => {
+      const logger = TestBed.inject(LoggerService);
+      vi.spyOn(logger, 'warn');
+      store.dispatch(
+        new SiteContextActions.LoadLanguagesSuccess(mockLanguages)
+      );
+      await firstValueFrom(service.getAll());
+      expect(logger.warn).not.toHaveBeenCalled();
     });
   });
 
