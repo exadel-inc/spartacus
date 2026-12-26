@@ -372,7 +372,8 @@ describe('CheckoutPaymentMethodComponent', () => {
         data: mockPaymentDetails,
       });
       expect(checkoutStepService.next).toHaveBeenCalledWith(
-        <any>mockActivatedRoute
+        <any>mockActivatedRoute,
+        undefined
       );
     });
 
@@ -581,7 +582,23 @@ describe('CheckoutPaymentMethodComponent', () => {
       fixture.detectChanges();
 
       expect(checkoutStepService.back).toHaveBeenCalledWith(
-        <any>mockActivatedRoute
+        <any>mockActivatedRoute,
+        undefined
+      );
+    });
+
+    it('should pass navigation extras to checkout step service on back and next', () => {
+      const extras = { queryParams: { id: '123' } };
+      component.back(extras);
+      component.next(extras);
+
+      expect(checkoutStepService.back).toHaveBeenCalledWith(
+        <any>mockActivatedRoute,
+        extras
+      );
+      expect(checkoutStepService.next).toHaveBeenCalledWith(
+        <any>mockActivatedRoute,
+        extras
       );
     });
 

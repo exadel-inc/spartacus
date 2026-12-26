@@ -606,7 +606,15 @@ describe('CheckoutPaymentFormComponent', () => {
       vi.spyOn(component.goBack, 'emit');
       component.back();
 
-      expect(component.goBack.emit).toHaveBeenCalledWith();
+      expect(component.goBack.emit).toHaveBeenCalledWith(undefined);
+    });
+
+    it('should emit navigation extras on back()', () => {
+      const extras = { queryParams: { id: '123' } };
+      vi.spyOn(component.goBack, 'emit');
+      component.back(extras);
+
+      expect(component.goBack.emit).toHaveBeenCalledWith(extras);
     });
 
     it('should call "close" function after being clicked', () => {

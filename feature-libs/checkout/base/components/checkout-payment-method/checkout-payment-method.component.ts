@@ -13,7 +13,7 @@ import {
   OnInit,
   Optional,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, NavigationExtras } from '@angular/router';
 import { ActiveCartFacade } from '@spartacus/cart/base/root';
 import {
   CheckoutDeliveryAddressFacade,
@@ -300,12 +300,12 @@ export class CheckoutPaymentMethodComponent implements OnInit, OnDestroy {
     );
   }
 
-  next(): void {
-    this.checkoutStepService.next(this.activatedRoute);
+  next(extras?: NavigationExtras): void {
+    this.checkoutStepService.next(this.activatedRoute, extras);
   }
 
-  back(): void {
-    this.checkoutStepService.back(this.activatedRoute);
+  back(extras?: NavigationExtras): void {
+    this.checkoutStepService.back(this.activatedRoute, extras);
   }
 
   protected savePaymentMethod(paymentDetails: PaymentDetails): void {

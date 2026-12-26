@@ -109,19 +109,31 @@ describe('CheckoutStepService', () => {
   it('should be able to go back to cart', () => {
     vi.spyOn(service, 'getPreviousCheckoutStepUrl').mockReturnValue(null);
     service.back(<any>{});
-    expect(routingService.go).toHaveBeenCalledWith('cart');
+    expect(routingService.go).toHaveBeenCalledWith('cart', undefined);
   });
 
   it('should be able to go back to next step', () => {
     vi.spyOn(service, 'getPreviousCheckoutStepUrl').mockReturnValue('back');
     service.back(<any>{});
-    expect(routingService.go).toHaveBeenCalledWith('back');
+    expect(routingService.go).toHaveBeenCalledWith('back', undefined);
   });
 
   it('should be able to go next', () => {
     vi.spyOn(service, 'getNextCheckoutStepUrl').mockReturnValue('next');
     service.next(<any>{});
-    expect(routingService.go).toHaveBeenCalledWith('next');
+    expect(routingService.go).toHaveBeenCalledWith('next', undefined);
+  });
+
+  it('should pass navigation extras when going back and next', () => {
+    const extras = { queryParams: { id: '123' } };
+    vi.spyOn(service, 'getPreviousCheckoutStepUrl').mockReturnValue('back');
+    vi.spyOn(service, 'getNextCheckoutStepUrl').mockReturnValue('next');
+
+    service.back(<any>{}, extras);
+    expect(routingService.go).toHaveBeenCalledWith('back', extras);
+
+    service.next(<any>{}, extras);
+    expect(routingService.go).toHaveBeenCalledWith('next', extras);
   });
 
   it('should be able to get back button text: backToCart', () => {
