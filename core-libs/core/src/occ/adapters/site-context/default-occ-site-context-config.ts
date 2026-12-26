@@ -18,7 +18,8 @@ export const defaultOccSiteContextConfig: OccConfig = {
         addressCities: 'regions/${regionId}/cities?fields=cities(name,isocode)',
         addressDistricts:
           'cities/${cityId}/districts?fields=districts(name,isocode)',
-        baseSites: 'basesites?fields=FULL',
+        baseSites:
+          'basesites?fields=baseSites(uid,channel,locale,name,theme,defaultLanguage(isocode),urlEncodingAttributes,urlPatterns,stores(currencies(isocode),defaultCurrency(isocode),languages(isocode),defaultLanguage(isocode),paymentProvider),requiresAuthentication,isolated,captchaConfig(FULL))',
       },
     },
   },
