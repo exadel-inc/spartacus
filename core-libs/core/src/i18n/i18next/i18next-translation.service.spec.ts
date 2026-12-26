@@ -6,6 +6,7 @@ vi.mock('@angular/core', async (importOriginal) => {
 });
 import { TestBed } from '@angular/core/testing';
 import { i18n } from 'i18next';
+import { firstValueFrom } from 'rxjs';
 import { first, take } from 'rxjs/operators';
 import { I18nConfig } from '../config/i18n-config';
 import { TranslationChunkService } from '../translation-chunk.service';
@@ -226,6 +227,54 @@ describe('I18nextTranslationService', () => {
           });
         });
       });
+    });
+  });
+
+  describe('translateMany', () => {
+    beforeEach(() => {
+      i18next.isInitialized = true;
+    });
+
+    it('should emit translations of all keys in the given order', async () => {
+      vi.spyOn(i18next, 'exists').mockReturnValue(true);
+      vi.spyOn(i18next, 't').mockImplementation(
+        ((keys: string[]) => `value of ${keys[0]}`) as any
+      );
+
+      const result = await firstValueFrom(
+        service.translateMany(['key1', 'key2'], testOptions)
+      );
+
+      expect(i18next.t).toHaveBeenCalledWith(
+        [`${testChunk}:key1`],
+        testOptions
+      );
+      expect(i18next.t).toHaveBeenCalledWith(
+        [`${testChunk}:key2`],
+        testOptions
+      );
+      expect(result).toEqual([
+        `value of ${testChunk}:key1`,
+        `value of ${testChunk}:key2`,
+      ]);
+    });
+
+    it('should emit fallback value only for missing keys', async () => {
+      vi.mocked(isDevMode).mockReturnValue(true);
+      vi.spyOn(i18next, 'exists').mockImplementation(
+        ((keys: string[]) => keys[0] !== `${testChunk}:missing`) as any
+      );
+      vi.spyOn(i18next, 't').mockReturnValue('value');
+
+      const result = await firstValueFrom(
+        service.translateMany(['key1', 'missing'])
+      );
+
+      expect(result).toEqual(['value', `[${testChunk}:missing]`]);
+    });
+
+    it('should emit an empty array for no keys', async () => {
+      expect(await firstValueFrom(service.translateMany([]))).toEqual([]);
     });
   });
 });

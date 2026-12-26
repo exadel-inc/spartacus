@@ -6,7 +6,7 @@
 
 import { Inject, inject, Injectable, isDevMode } from '@angular/core';
 import { i18n } from 'i18next';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { LoggerService } from '../../logger';
 import { I18nConfig } from '../config/i18n-config';
 import { TranslationChunkService } from '../translation-chunk.service';
@@ -88,6 +88,18 @@ export class I18nextTranslationService implements TranslationService {
       this.i18next.on('languageChanged', translate);
       return () => this.i18next.off('languageChanged', translate);
     });
+  }
+
+  translateMany(
+    keys: string[],
+    options: any = {},
+    whitespaceUntilLoaded: boolean = false
+  ): Observable<string[]> {
+    return keys.length
+      ? combineLatest(
+          keys.map((key) => this.translate(key, options, whitespaceUntilLoaded))
+        )
+      : of([]);
   }
 
   loadChunks(chunkNames: string | string[]): Promise<any> {
