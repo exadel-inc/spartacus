@@ -4,10 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { inject, Injectable, isDevMode } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { filter, take, tap } from 'rxjs/operators';
+import { LoggerService } from '../../logger';
 import { Language } from '../../model/misc.model';
 import { isNotNullable } from '../../util/type-guards';
 import { getContextParameterValues } from '../config/context-config-utils';
@@ -23,6 +24,8 @@ import { SiteContext } from './site-context.interface';
  */
 @Injectable()
 export class LanguageService implements SiteContext<Language> {
+  protected logger = inject(LoggerService);
+
   constructor(
     protected store: Store<StateWithSiteContext>,
     protected config: SiteContextConfig
@@ -39,7 +42,12 @@ export class LanguageService implements SiteContext<Language> {
           this.store.dispatch(new SiteContextActions.LoadLanguages());
         }
       }),
-      filter(isNotNullable)
+      filter(isNotNullable),
+      tap((languages) => {
+        if (isDevMode()) {
+          this.warnAboutMissingConfig(languages.map(({ isocode }) => isocode));
+        }
+      })
     );
   }
 
@@ -92,5 +100,27 @@ export class LanguageService implements SiteContext<Language> {
         value
       )
     );
+  }
+
+  /**
+   * Warns (in dev mode) about languages available in the backend that are missing
+   * in the `context.language` config of Spartacus.
+   * Such a misconfiguration may cause unexpected behavior of the site URL.
+   */
+  protected warnAboutMissingConfig(isocodes: (string | undefined)[]): void {
+    const configured = getContextParameterValues(
+      this.config,
+      LANGUAGE_CONTEXT_ID
+    );
+    const missing = isocodes.filter(
+      (isocode) => isocode && !configured.includes(isocode)
+    );
+    if (missing.length) {
+      this.logger.warn(
+        `The following languages are available, but missing in the \`context.language\` config: ${missing.join(
+          ', '
+        )}. Please add them to the config to avoid unexpected behavior of the site URL.`
+      );
+    }
   }
 }

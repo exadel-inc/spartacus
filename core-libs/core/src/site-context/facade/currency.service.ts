@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, isDevMode } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { map, Observable } from 'rxjs';
 import { filter, take, tap } from 'rxjs/operators';
 import { FeatureToggles } from '../../features-config';
+import { LoggerService } from '../../logger';
 import { Currency } from '../../model/misc.model';
 import { isNotNullable } from '../../util/type-guards';
 import { getContextParameterValues } from '../config/context-config-utils';
@@ -25,6 +26,7 @@ import { SiteContext } from './site-context.interface';
 @Injectable()
 export class CurrencyService implements SiteContext<Currency> {
   private featureToggles = inject(FeatureToggles);
+  protected logger = inject(LoggerService);
 
   constructor(
     protected store: Store<StateWithSiteContext>,
@@ -47,7 +49,12 @@ export class CurrencyService implements SiteContext<Currency> {
         this.featureToggles.showOnlyActiveCurrencies
           ? currencies.filter((currency) => currency.active)
           : currencies
-      )
+      ),
+      tap((currencies) => {
+        if (isDevMode()) {
+          this.warnAboutMissingConfig(currencies.map(({ isocode }) => isocode));
+        }
+      })
     );
   }
 
@@ -100,5 +107,27 @@ export class CurrencyService implements SiteContext<Currency> {
         value
       )
     );
+  }
+
+  /**
+   * Warns (in dev mode) about currencies available in the backend that are missing
+   * in the `context.currency` config of Spartacus.
+   * Such a misconfiguration may cause unexpected behavior of the site URL.
+   */
+  protected warnAboutMissingConfig(isocodes: (string | undefined)[]): void {
+    const configured = getContextParameterValues(
+      this.config,
+      CURRENCY_CONTEXT_ID
+    );
+    const missing = isocodes.filter(
+      (isocode) => isocode && !configured.includes(isocode)
+    );
+    if (missing.length) {
+      this.logger.warn(
+        `The following currencies are available, but missing in the \`context.currency\` config: ${missing.join(
+          ', '
+        )}. Please add them to the config to avoid unexpected behavior of the site URL.`
+      );
+    }
   }
 }

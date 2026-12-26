@@ -3,6 +3,7 @@ import { EffectsModule } from '@ngrx/effects';
 import { Store, StoreModule } from '@ngrx/store';
 import { SiteContextConfig } from '@spartacus/core';
 import { firstValueFrom, of } from 'rxjs';
+import { LoggerService } from '../../logger';
 import { FeatureToggles } from '../../features-config/feature-toggles/feature-toggles-tokens';
 import { Currency } from '../../model/misc.model';
 import { SiteConnector } from '../connectors/site.connector';
@@ -106,6 +107,29 @@ describe('CurrencyService', () => {
     const results = await firstValueFrom(service.getAll());
     expect(results).toEqual(mockCurrencies);
     expect(results.length).toBe(3);
+  });
+
+  it('should warn when some currencies are missing in the context config', async () => {
+    const logger = TestBed.inject(LoggerService);
+    vi.spyOn(logger, 'warn');
+    store.dispatch(
+      new SiteContextActions.LoadCurrenciesSuccess(mockCurrencies)
+    );
+    await firstValueFrom(service.getAll());
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining('`context.currency` config: EUR.')
+    );
+  });
+
+  it('should not warn about currencies filtered out as inactive', async () => {
+    featureToggles.showOnlyActiveCurrencies = true;
+    const logger = TestBed.inject(LoggerService);
+    vi.spyOn(logger, 'warn');
+    store.dispatch(
+      new SiteContextActions.LoadCurrenciesSuccess(mockCurrencies)
+    );
+    await firstValueFrom(service.getAll());
+    expect(logger.warn).not.toHaveBeenCalled();
   });
 
   it('should be able to get active currencies', async () => {
