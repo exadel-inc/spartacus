@@ -9,3 +9,4 @@ export * from './feature-name';
 export * from './services/smart-edit-launcher.service';
 export * from './smart-edit-root.module';
 export * from './http-interceptors/cms-ticket.interceptor';
+export * from './http-interceptors/base-sites-preview.interceptor';
