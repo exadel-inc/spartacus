@@ -26,6 +26,7 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
+import { NavigationExtras } from '@angular/router';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import {
   CheckoutDeliveryAddressFacade,
@@ -120,7 +121,7 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
   paymentDetails?: PaymentDetails;
 
   @Output()
-  goBack = new EventEmitter<any>();
+  goBack = new EventEmitter<NavigationExtras | undefined>();
 
   @Output()
   closeForm = new EventEmitter<any>();
@@ -266,8 +267,12 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
     this.closeForm.emit();
   }
 
-  back(): void {
-    this.goBack.emit();
+  /**
+   * Emits `goBack`, optionally with navigation extras (e.g. query params)
+   * the parent uses when navigating to the previous checkout step.
+   */
+  back(extras?: NavigationExtras): void {
+    this.goBack.emit(extras);
   }
 
   next(): void {

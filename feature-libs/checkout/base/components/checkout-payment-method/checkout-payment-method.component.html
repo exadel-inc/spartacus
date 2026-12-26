@@ -87,7 +87,7 @@
       <cx-payment-form
         (setPaymentDetails)="setPaymentDetails($event)"
         (closeForm)="hideNewPaymentForm()"
-        (goBack)="back()"
+        (goBack)="back($event)"
         [paymentMethodsCount]="cards?.length || 0"
         [setAsDefaultField]="!isGuestCheckout && !!cards?.length"
         [loading]="(isUpdating$ | async) ?? false"

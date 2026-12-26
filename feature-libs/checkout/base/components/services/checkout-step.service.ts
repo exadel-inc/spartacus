@@ -5,7 +5,7 @@
  */
 
 import { Injectable, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, NavigationExtras } from '@angular/router';
 import {
   CheckoutConfig,
   CheckoutStep,
@@ -62,14 +62,24 @@ export class CheckoutStepService {
     this.resetSteps();
   }
 
-  back(activatedRoute: ActivatedRoute): void {
+  /**
+   * Navigates to the previous checkout step (or the cart).
+   *
+   * @param extras optional navigation extras, e.g. query params to pass to the previous step
+   */
+  back(activatedRoute: ActivatedRoute, extras?: NavigationExtras): void {
     const previousUrl = this.getPreviousCheckoutStepUrl(activatedRoute);
-    this.routingService.go(previousUrl === null ? 'cart' : previousUrl);
+    this.routingService.go(previousUrl === null ? 'cart' : previousUrl, extras);
   }
 
-  next(activatedRoute: ActivatedRoute): void {
+  /**
+   * Navigates to the next checkout step.
+   *
+   * @param extras optional navigation extras, e.g. query params to pass to the next step
+   */
+  next(activatedRoute: ActivatedRoute, extras?: NavigationExtras): void {
     const nextUrl = this.getNextCheckoutStepUrl(activatedRoute);
-    this.routingService.go(nextUrl);
+    this.routingService.go(nextUrl, extras);
   }
 
   goToStepWithIndex(stepIndex: number): void {
