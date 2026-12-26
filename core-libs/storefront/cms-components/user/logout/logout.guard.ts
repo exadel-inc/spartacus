@@ -5,7 +5,12 @@
  */
 
 import { inject, Injectable, Optional } from '@angular/core';
-import { GuardResult, Router, UrlTree } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  GuardResult,
+  Router,
+  UrlTree,
+} from '@angular/router';
 import {
   AuthService,
   CmsService,
@@ -24,6 +29,10 @@ import { LogoutConfig } from './config/logout-config';
  * Takes care of routing the user to a logout page (if available) or redirects to
  * the homepage. If the homepage is protected, the user is redirected
  * to the login route instead.
+ *
+ * An app-relative URL passed in the `redirect` query param
+ * (e.g. `/logout?redirect=/login`) takes precedence over the default
+ * destination, unless the storefront is protected.
  */
 @Injectable({
   providedIn: 'root',
@@ -42,7 +51,18 @@ export class LogoutGuard {
     protected router: Router
   ) {}
 
-  canActivate(): Observable<GuardResult> {
+  canActivate(route?: ActivatedRouteSnapshot): Observable<GuardResult> {
+    const redirect = route?.queryParamMap.get('redirect');
+    if (redirect?.startsWith('/') && !redirect.startsWith('//')) {
+      return from(this.logout()).pipe(
+        map(() =>
+          this.protectedRoutes.shouldProtect
+            ? this.getRedirectUrl()
+            : this.router.parseUrl(redirect)
+        )
+      );
+    }
+
     if (!this.featureToggles.useConfigurableLogoutRedirect) {
       const cms = this.cms;
       if (!cms) {

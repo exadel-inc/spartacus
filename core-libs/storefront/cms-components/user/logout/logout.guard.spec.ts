@@ -1,6 +1,11 @@
 import { Component, NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, RouterModule } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  Router,
+  RouterModule,
+  convertToParamMap,
+} from '@angular/router';
 import {
   AuthService,
   CmsService,
@@ -136,6 +141,53 @@ describe('LogoutGuard', () => {
 
       const result = await firstValueFrom(logoutGuard.canActivate());
       expect(result).toBe(true);
+    });
+
+    describe('redirect query param', () => {
+      const routeWithRedirect = (redirect: string) =>
+        ({
+          queryParamMap: convertToParamMap({ redirect }),
+        }) as ActivatedRouteSnapshot;
+
+      it('should logout and redirect to the url from the query param', async () => {
+        vi.spyOn(cmsService, 'hasPage').mockReturnValue(of(true));
+
+        const result = await firstValueFrom(
+          logoutGuard.canActivate(routeWithRedirect('/my-account?tab=1'))
+        );
+        expect(authService.coreLogout).toHaveBeenCalled();
+        expect(result.toString()).toBe('/my-account?tab=1');
+      });
+
+      it('should take precedence over the configured redirectRoute', async () => {
+        featureToggles.useConfigurableLogoutRedirect = true;
+        logoutConfig.logout = { redirectRoute: 'home' };
+
+        const result = await firstValueFrom(
+          logoutGuard.canActivate(routeWithRedirect('/my-account'))
+        );
+        expect(result.toString()).toBe('/my-account');
+      });
+
+      it('should ignore a redirect that is not an app-relative path', async () => {
+        const result = await firstValueFrom(
+          logoutGuard.canActivate(routeWithRedirect('https://example.com'))
+        );
+        expect(result.toString()).toBe('/');
+      });
+
+      it('should still redirect to login for protected store', async () => {
+        vi.spyOn(
+          protectedRoutesService,
+          'shouldProtect',
+          'get'
+        ).mockReturnValue(true);
+
+        const result = await firstValueFrom(
+          logoutGuard.canActivate(routeWithRedirect('/my-account'))
+        );
+        expect(result.toString()).toBe('/login');
+      });
     });
 
     describe('useConfigurableLogoutRedirect toggle', () => {
