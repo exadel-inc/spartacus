@@ -27,6 +27,23 @@ export abstract class TranslationService {
   ) => Observable<string>;
 
   /**
+   * Translates multiple keys at once with the same options.
+   * Emits an array of translated values in the same order as the given keys,
+   * and emits again whenever any of the values changes (e.g. on language change).
+   *
+   * Note: unlike `translate`, each key is translated separately (no fallback between keys).
+   *
+   * @param keys array of translation keys
+   * @param options values for interpolation in translation
+   * @param whitespaceUntilLoaded if true, immediately emits a non-breaking space for each key not loaded yet
+   */
+  translateMany: (
+    keys: string[],
+    options?: any,
+    whitespaceUntilLoaded?: boolean
+  ) => Observable<string[]>;
+
+  /**
    * Loads chunks with translations
    *
    * @param chunkNames array of chunk names to be loaded

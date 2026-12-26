@@ -5,7 +5,7 @@
  */
 
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { TranslationService } from '../translation.service';
 import { mockTranslate } from './mock-translate';
 
@@ -21,6 +21,18 @@ export class MockTranslationService implements TranslationService {
       subscriber.next(value as string);
       subscriber.complete();
     });
+  }
+
+  translateMany(
+    keys: string[],
+    options: any = {},
+    whitespaceUntilLoaded: boolean = false
+  ): Observable<string[]> {
+    return keys.length
+      ? combineLatest(
+          keys.map((key) => this.translate(key, options, whitespaceUntilLoaded))
+        )
+      : of([]);
   }
 
   loadChunks(_chunks: string | string[]): Promise<any> {
