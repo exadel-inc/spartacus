@@ -54,6 +54,7 @@ import { RegisterComponent } from './register.component';
       cmsComponents: {
         RegisterCustomerComponent: {
           component: RegisterComponent,
+          i18nKeys: ['common', 'register'],
           guards: [NotAuthGuard],
           providers: [
             {

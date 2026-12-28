@@ -31,6 +31,7 @@ import { QuoteSummarySellerEditModule } from './seller-edit/quote-summary-seller
       cmsComponents: {
         QuoteSummaryComponent: {
           component: QuoteSummaryComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

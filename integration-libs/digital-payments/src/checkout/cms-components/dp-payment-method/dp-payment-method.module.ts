@@ -33,6 +33,7 @@ import { DpPaymentMethodComponent } from './dp-payment-method.component';
       cmsComponents: {
         CheckoutPaymentDetails: {
           component: DpPaymentMethodComponent,
+          i18nKeys: ['common', 'paymentForm'],
         },
       },
     }),

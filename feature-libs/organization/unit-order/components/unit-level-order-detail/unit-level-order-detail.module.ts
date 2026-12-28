@@ -26,10 +26,25 @@ import { UnitLevelOrderDetailService } from './unit-level-order-detail.service';
       cmsComponents: {
         UnitLevelOrderDetailsOverviewComponent: {
           component: UnitLevelOrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+            'unitLevelOrderDetails',
+          ],
           guards: [AuthGuard, UnitLevelOrdersViewerGuard],
         },
         UnitLevelOrderDetailsItemsComponent: {
           component: OrderDetailItemsComponent,
+          i18nKeys: [
+            'addToCart',
+            'checkoutMode',
+            'checkoutPickupInStore',
+            'deliveryPointOfServiceDetails',
+            'orderDetails',
+          ],
           guards: [AuthGuard, UnitLevelOrdersViewerGuard],
           providers: [
             {

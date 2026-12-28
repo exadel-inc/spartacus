@@ -30,6 +30,7 @@ import { CartProceedToCheckoutComponent } from './cart-proceed-to-checkout.compo
       cmsComponents: {
         CartProceedToCheckoutComponent: {
           component: CartProceedToCheckoutComponent,
+          i18nKeys: ['cartDetails', 'validation'],
         },
       },
     }),

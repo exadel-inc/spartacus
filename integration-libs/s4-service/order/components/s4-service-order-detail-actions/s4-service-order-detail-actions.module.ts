@@ -30,6 +30,11 @@ import { S4ServiceOrderDetailActionsComponent } from './s4-service-order-detail-
       cmsComponents: {
         AccountOrderDetailsActionsComponent: {
           component: S4ServiceOrderDetailActionsComponent,
+          i18nKeys: [
+            'cancelService',
+            'myAccountV2OrderDetails',
+            'rescheduleService',
+          ],
           //guards: inherited from standard config,
         },
       },

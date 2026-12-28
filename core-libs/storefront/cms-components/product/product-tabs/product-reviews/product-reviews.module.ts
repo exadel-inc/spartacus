@@ -42,6 +42,7 @@ import { ProductReviewsComponent } from './product-reviews.component';
       cmsComponents: {
         ProductReviewsTabComponent: {
           component: ProductReviewsComponent,
+          i18nKeys: ['common', 'productDetails', 'productReview'],
         },
       },
     }),

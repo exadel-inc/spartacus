@@ -30,6 +30,7 @@ import { SiteThemeSwitcherComponentService } from './site-theme-switcher.compone
       cmsComponents: {
         SiteThemeSwitcherComponent: {
           component: SiteThemeSwitcherComponent,
+          i18nKeys: ['common', 'siteThemeSwitcher'],
         },
       },
     }),

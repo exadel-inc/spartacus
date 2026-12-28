@@ -16,6 +16,7 @@ import { ConfiguratorExitButtonComponent } from './configurator-exit-button.comp
       cmsComponents: {
         ConfiguratorExitButton: {
           component: ConfiguratorExitButtonComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

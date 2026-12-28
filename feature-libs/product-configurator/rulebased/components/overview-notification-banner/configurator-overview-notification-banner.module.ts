@@ -25,6 +25,7 @@ import { ConfiguratorOverviewNotificationBannerComponent } from './configurator-
       cmsComponents: {
         ConfiguratorOverviewBanner: {
           component: ConfiguratorOverviewNotificationBannerComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

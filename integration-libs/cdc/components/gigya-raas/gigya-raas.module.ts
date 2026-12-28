@@ -19,6 +19,7 @@ import { GigyaRaasGuard } from './gigya-raas.guard';
       cmsComponents: {
         GigyaRaasComponent: {
           component: GigyaRaasComponent,
+          i18nKeys: ['errorHandlers'],
           guards: [GigyaRaasGuard],
         },
       },

@@ -24,6 +24,7 @@ import { ConfiguratorOverviewSidebarComponent } from './configurator-overview-si
       cmsComponents: {
         ConfiguratorOverviewSidebar: {
           component: ConfiguratorOverviewSidebarComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

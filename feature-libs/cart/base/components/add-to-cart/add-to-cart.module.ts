@@ -36,6 +36,7 @@ import { AddToCartComponent } from './add-to-cart.component';
       cmsComponents: {
         ProductAddToCartComponent: {
           component: AddToCartComponent,
+          i18nKeys: ['addToCart'],
           data: {
             inventoryDisplay: false,
           },

@@ -25,6 +25,7 @@ import { OpfCheckoutEmailUpdateComponent } from './opf-checkout-email-update.com
       cmsComponents: {
         OpfCheckoutEmailUpdateComponent: {
           component: OpfCheckoutEmailUpdateComponent,
+          i18nKeys: ['checkoutLogin', 'common', 'formLegend'],
         },
       },
     }),

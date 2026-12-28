@@ -26,6 +26,7 @@ export const accountSummaryDocumentCmsConfig: CmsConfig = {
   cmsComponents: {
     AccountSummaryDocumentComponent: {
       component: AccountSummaryDocumentComponent,
+      i18nKeys: ['orgAccountSummary'],
       guards: [AuthGuard, AdminGuard],
     },
   },

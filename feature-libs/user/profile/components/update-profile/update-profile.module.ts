@@ -37,6 +37,7 @@ const myAccountV2ProfileMapping: CmsConfig = {
   cmsComponents: {
     UpdateProfileComponent: {
       component: MyAccountV2ProfileComponent,
+      i18nKeys: ['common', 'myAccountV2UserProfile', 'updateProfileForm'],
     },
   },
 };
@@ -66,6 +67,7 @@ const myAccountV2ProfileMapping: CmsConfig = {
       cmsComponents: {
         UpdateProfileComponent: {
           component: UpdateProfileComponent,
+          i18nKeys: ['common', 'updateProfileForm'],
           guards: [AuthGuard],
           providers: [
             {

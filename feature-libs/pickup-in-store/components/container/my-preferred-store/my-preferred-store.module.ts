@@ -21,6 +21,11 @@ import { MyPreferredStoreComponent } from './my-preferred-store.component';
       cmsComponents: {
         MyPreferredStoreComponent: {
           component: MyPreferredStoreComponent,
+          i18nKeys: [
+            'addressBookPickupInStore',
+            'store',
+            'storeFinderPickupInStore',
+          ],
         },
       },
     } as CmsConfig),

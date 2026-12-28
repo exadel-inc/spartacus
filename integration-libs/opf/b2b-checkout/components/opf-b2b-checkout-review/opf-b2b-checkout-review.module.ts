@@ -48,6 +48,7 @@ import { OpfB2bCheckoutPlaceOrderModule } from '../opf-b2b-checkout-place-order/
       cmsComponents: {
         OpfCheckoutReview: {
           component: OpfB2bCheckoutReviewComponent,
+          i18nKeys: ['checkoutReview', 'opfCheckout'],
         },
       },
     }),

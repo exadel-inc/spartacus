@@ -39,6 +39,7 @@ import { CancelServiceOrderHeadlineComponent } from './cancel-service-order-head
       cmsComponents: {
         CancelServiceOrderHeadline: {
           component: CancelServiceOrderHeadlineComponent,
+          i18nKeys: ['cancelService'],
           guards: [AuthGuard],
         },
       },

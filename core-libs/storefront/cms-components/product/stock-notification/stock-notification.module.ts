@@ -38,6 +38,7 @@ import { StockNotificationComponent } from './stock-notification.component';
       cmsComponents: {
         StockNotificationComponent: {
           component: StockNotificationComponent,
+          i18nKeys: ['miniLogin', 'stockNotification'],
         },
       },
     }),

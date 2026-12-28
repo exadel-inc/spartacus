@@ -17,6 +17,7 @@ import { ProductAttributesComponent } from './product-attributes.component';
       cmsComponents: {
         ProductSpecsTabComponent: {
           component: ProductAttributesComponent,
+          i18nKeys: ['productDetails'],
         },
       },
     }),

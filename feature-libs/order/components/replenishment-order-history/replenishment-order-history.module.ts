@@ -36,6 +36,7 @@ import { ReplenishmentOrderHistoryComponent } from './replenishment-order-histor
       cmsComponents: {
         AccountReplenishmentHistoryComponent: {
           component: ReplenishmentOrderHistoryComponent,
+          i18nKeys: ['orderHistory', 'sorting'],
           guards: [AuthGuard],
         },
       },

@@ -38,6 +38,12 @@ import { CheckoutDeliveryModeComponent } from './checkout-delivery-mode.componen
       cmsComponents: {
         CheckoutDeliveryMode: {
           component: CheckoutDeliveryModeComponent,
+          i18nKeys: [
+            'checkoutMode',
+            'checkoutProgress',
+            'common',
+            'setDeliveryMode',
+          ],
           data: {
             composition: {
               inner: ['PickupInStoreDeliveryModeComponent'],

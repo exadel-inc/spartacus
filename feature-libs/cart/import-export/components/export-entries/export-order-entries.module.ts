@@ -25,6 +25,7 @@ import { ExportOrderEntriesComponent } from './export-order-entries.component';
       cmsComponents: {
         ExportOrderEntriesComponent: {
           component: ExportOrderEntriesComponent,
+          i18nKeys: ['exportEntries'],
         },
       },
     }),

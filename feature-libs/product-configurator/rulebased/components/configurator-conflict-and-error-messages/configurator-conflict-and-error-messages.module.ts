@@ -25,6 +25,7 @@ import { ConfiguratorConflictAndErrorMessagesComponent } from './configurator-co
       cmsComponents: {
         CpqConfiguratorConflictAndErrorMessagesComponent: {
           component: ConfiguratorConflictAndErrorMessagesComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

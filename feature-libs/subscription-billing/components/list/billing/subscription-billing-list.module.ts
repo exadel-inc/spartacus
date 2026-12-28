@@ -46,6 +46,7 @@ import { dateRangeModalConfig } from './date-range-modal/date-range-modal.config
       cmsComponents: {
         SubscriptionBillsHistoryComponent: {
           component: SubscriptionBillingListComponent,
+          i18nKeys: ['subscriptionBillsList'],
           guards: [AuthGuard],
         },
       },

@@ -17,6 +17,7 @@ import { ScrollToTopComponent } from './scroll-to-top.component';
       cmsComponents: {
         ScrollToTopComponent: {
           component: ScrollToTopComponent,
+          i18nKeys: ['navigation'],
         },
       },
     }),

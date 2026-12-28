@@ -35,6 +35,7 @@ import { defaultSuggestedAddressesDialogLayoutConfig } from './address-form/sugg
       cmsComponents: {
         AccountAddressBookComponent: {
           component: AddressBookComponent,
+          i18nKeys: ['addressBook', 'addressCard', 'addressMessages', 'common'],
           guards: [AuthGuard],
         },
       },

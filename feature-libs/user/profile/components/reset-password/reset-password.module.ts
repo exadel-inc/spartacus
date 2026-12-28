@@ -48,6 +48,7 @@ import { ResetPasswordComponent } from './reset-password.component';
       cmsComponents: {
         ResetPasswordComponent: {
           component: ResetPasswordComponent,
+          i18nKeys: ['register'],
           guards: [NotAuthGuard],
           providers: [
             {

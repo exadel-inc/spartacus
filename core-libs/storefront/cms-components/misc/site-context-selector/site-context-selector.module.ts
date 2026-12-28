@@ -35,6 +35,7 @@ import { SiteContextSelectorComponent } from './site-context-selector.component'
       cmsComponents: {
         CMSSiteContextComponent: {
           component: SiteContextSelectorComponent,
+          i18nKeys: ['common'],
           providers: [
             {
               provide: SiteContextComponentService,

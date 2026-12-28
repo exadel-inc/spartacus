@@ -34,6 +34,7 @@ import { CheckoutServiceDetailsComponent } from './checkout-service-details.comp
       cmsComponents: {
         CheckoutServiceDetails: {
           component: CheckoutServiceDetailsComponent,
+          i18nKeys: ['common', 'serviceOrderCheckout'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

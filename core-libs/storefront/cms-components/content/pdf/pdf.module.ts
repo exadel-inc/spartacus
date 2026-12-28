@@ -17,6 +17,7 @@ import { PDFComponent } from './pdf.component';
       cmsComponents: {
         PDFDocumentComponent: {
           component: PDFComponent,
+          i18nKeys: ['pdf'],
         },
       },
     }),

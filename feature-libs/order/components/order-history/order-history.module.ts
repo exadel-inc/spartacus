@@ -35,6 +35,7 @@ const myAccountV2CmsMapping: CmsConfig = {
   cmsComponents: {
     AccountOrderHistoryComponent: {
       component: MyAccountV2OrderHistoryComponent,
+      i18nKeys: ['myAccountV2OrderHistory', 'orderHistory'],
       //guards: inherited from standard config,
     },
   },
@@ -67,6 +68,7 @@ const moduleComponents = [
       cmsComponents: {
         AccountOrderHistoryComponent: {
           component: OrderHistoryComponent,
+          i18nKeys: ['orderDetails', 'orderHistory', 'sorting'],
           guards: [AuthGuard],
         },
       },

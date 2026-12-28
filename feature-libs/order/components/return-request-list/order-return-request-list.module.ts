@@ -33,6 +33,7 @@ import { OrderReturnRequestListComponent } from './order-return-request-list.com
       cmsComponents: {
         OrderReturnRequestListComponent: {
           component: OrderReturnRequestListComponent,
+          i18nKeys: ['returnRequestList', 'sorting'],
           guards: [AuthGuard],
         },
       },

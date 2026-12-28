@@ -47,6 +47,7 @@ import { CustomerTicketingCloseComponent } from './customer-ticketing-close.comp
       cmsComponents: {
         SupportTicketCloseComponent: {
           component: CustomerTicketingCloseComponent,
+          i18nKeys: ['customerTicketingDetails'],
           guards: [AuthGuard],
         },
       },

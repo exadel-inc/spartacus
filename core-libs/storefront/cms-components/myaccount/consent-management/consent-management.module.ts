@@ -27,6 +27,7 @@ const myAccountV2CmsMapping: CmsConfig = {
   cmsComponents: {
     ConsentManagementComponent: {
       component: MyAccountV2ConsentManagementComponent,
+      i18nKeys: ['myAccountV2Consent'],
       //guards: inherited from standard config,
     },
   },
@@ -50,6 +51,7 @@ const myAccountV2CmsMapping: CmsConfig = {
       cmsComponents: {
         ConsentManagementComponent: {
           component: ConsentManagementComponent,
+          i18nKeys: ['consentManagementForm'],
           guards: [AuthGuard],
         },
       },

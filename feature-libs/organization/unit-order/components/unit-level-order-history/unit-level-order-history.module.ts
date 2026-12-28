@@ -42,6 +42,12 @@ import { UnitLevelOrderHistoryComponent } from './unit-level-order-history.compo
       cmsComponents: {
         UnitLevelOrderHistoryComponent: {
           component: UnitLevelOrderHistoryComponent,
+          i18nKeys: [
+            'orderDetails',
+            'sorting',
+            'unitLevelOrderHistory',
+            'unitLevelOrderHistorySorting',
+          ],
           guards: [AuthGuard, UnitLevelOrdersViewerGuard],
         },
       },

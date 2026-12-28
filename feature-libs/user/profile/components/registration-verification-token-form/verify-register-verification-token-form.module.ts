@@ -49,6 +49,7 @@ import { RegistrationVerificationTokenFormComponentService } from './verify-regi
       cmsComponents: {
         VerifyOTPForRegistrationComponent: {
           component: RegistrationVerificationTokenFormComponent,
+          i18nKeys: ['register', 'verificationTokenForm'],
           guards: [NotAuthGuard],
           providers: [
             {

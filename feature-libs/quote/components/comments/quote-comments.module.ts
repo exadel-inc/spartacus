@@ -28,6 +28,7 @@ import { QuoteCommentsComponent } from './quote-comments.component';
       cmsComponents: {
         QuoteCommentsComponent: {
           component: QuoteCommentsComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

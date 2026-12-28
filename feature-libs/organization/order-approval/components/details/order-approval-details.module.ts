@@ -56,6 +56,7 @@ import { OrderDetailPermissionResultsComponent } from './order-detail-permission
         },
         OrderApprovalDetailApprovalDetailsComponent: {
           component: OrderDetailPermissionResultsComponent,
+          i18nKeys: ['orderApprovalDetails'],
           providers: [
             {
               provide: OrderDetailsService,
@@ -66,9 +67,17 @@ import { OrderDetailPermissionResultsComponent } from './order-detail-permission
         },
         AccountOrderDetailsApprovalDetailsComponent: {
           component: OrderDetailPermissionResultsComponent,
+          i18nKeys: ['orderApprovalDetails'],
         },
         OrderApprovalDetailShippingComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -79,6 +88,13 @@ import { OrderDetailPermissionResultsComponent } from './order-detail-permission
         },
         OrderApprovalDetailItemsComponent: {
           component: OrderDetailItemsComponent,
+          i18nKeys: [
+            'addToCart',
+            'checkoutMode',
+            'checkoutPickupInStore',
+            'deliveryPointOfServiceDetails',
+            'orderDetails',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -89,6 +105,7 @@ import { OrderDetailPermissionResultsComponent } from './order-detail-permission
         },
         OrderApprovalDetailFormComponent: {
           component: OrderApprovalDetailFormComponent,
+          i18nKeys: ['orderApprovalDetails'],
           guards: [AuthGuard, ApproverGuard],
         },
       },

@@ -60,6 +60,7 @@ import { OpfB2bCheckoutPaymentAndReviewComponent } from './opf-b2b-checkout-paym
       cmsComponents: {
         OpfB2bCheckoutPaymentAndReview: {
           component: OpfB2bCheckoutPaymentAndReviewComponent,
+          i18nKeys: ['checkoutReview', 'opfCheckout'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

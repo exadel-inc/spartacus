@@ -34,6 +34,12 @@ import { CheckoutReviewPaymentComponent } from './checkout-review-payment.compon
       cmsComponents: {
         CheckoutReviewPayment: {
           component: CheckoutReviewPaymentComponent,
+          i18nKeys: [
+            'addressCard',
+            'checkoutReview',
+            'paymentCard',
+            'paymentForm',
+          ],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

@@ -54,6 +54,7 @@ import { ProductImageZoomViewComponent } from './product-image-zoom-view/product
       cmsComponents: {
         ProductImagesComponent: {
           component: ProductImageZoomProductImagesComponent,
+          i18nKeys: ['carousel'],
         },
       },
     }),

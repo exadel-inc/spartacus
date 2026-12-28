@@ -26,6 +26,7 @@ export const permissionCmsConfig: CmsConfig = {
   cmsComponents: {
     ManagePermissionsListComponent: {
       component: ListComponent,
+      i18nKeys: ['common', 'organization'],
       providers: [
         {
           provide: ListService,

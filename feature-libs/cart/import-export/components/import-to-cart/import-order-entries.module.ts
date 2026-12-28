@@ -48,6 +48,7 @@ import { ImportOrderEntriesComponent } from './import-entries/import-order-entri
       cmsComponents: {
         ImportOrderEntriesComponent: {
           component: ImportOrderEntriesComponent,
+          i18nKeys: ['importEntries'],
         },
       },
     }),

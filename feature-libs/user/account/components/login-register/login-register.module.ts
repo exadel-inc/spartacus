@@ -34,6 +34,7 @@ import { LoginRegisterComponent } from './login-register.component';
       cmsComponents: {
         ReturningCustomerRegisterComponent: {
           component: LoginRegisterComponent,
+          i18nKeys: ['loginForm'],
           guards: [NotAuthGuard, LoginAsGuestGuard],
         },
       },

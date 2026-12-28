@@ -36,6 +36,7 @@ import { ServiceCheckoutDeliveryModeComponent } from './service-checkout-deliver
       cmsComponents: {
         CheckoutDeliveryMode: {
           component: ServiceCheckoutDeliveryModeComponent,
+          i18nKeys: ['checkoutMode', 'common', 'serviceOrderCheckout'],
         },
       },
     }),

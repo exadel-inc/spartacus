@@ -26,6 +26,7 @@ import { FooterNavigationComponent } from './footer-navigation.component';
       cmsComponents: {
         FooterNavigationComponent: {
           component: FooterNavigationComponent,
+          i18nKeys: ['navigation'],
         },
       },
     }),

@@ -50,6 +50,7 @@ import { MyInterestsComponent } from './my-interests.component';
       cmsComponents: {
         MyInterestsComponent: {
           component: MyInterestsComponent,
+          i18nKeys: ['myInterests', 'sorting'],
           guards: [AuthGuard],
         },
       },

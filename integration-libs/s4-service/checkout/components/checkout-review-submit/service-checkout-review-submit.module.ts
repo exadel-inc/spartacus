@@ -42,6 +42,7 @@ import { ServiceCheckoutReviewSubmitComponent } from './service-checkout-review-
       cmsComponents: {
         CheckoutReviewOrder: {
           component: ServiceCheckoutReviewSubmitComponent,
+          i18nKeys: ['cartItems', 'checkoutReview', 'serviceOrderCheckout'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

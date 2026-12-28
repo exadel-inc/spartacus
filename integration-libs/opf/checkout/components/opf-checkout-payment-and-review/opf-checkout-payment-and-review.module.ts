@@ -59,6 +59,7 @@ import { OpfCheckoutPaymentAndReviewComponent } from './opf-checkout-payment-and
       cmsComponents: {
         OpfCheckoutPaymentAndReview: {
           component: OpfCheckoutPaymentAndReviewComponent,
+          i18nKeys: ['checkoutReview', 'opfCheckout'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

@@ -42,6 +42,7 @@ import { ProductMultiDimensionalSelectorComponent } from './product-multi-dimens
       cmsComponents: {
         ProductMultiDimensionalSelectorComponent: {
           component: ProductMultiDimensionalSelectorComponent,
+          i18nKeys: ['common', 'multiDimensionalSelector'],
           guards: [ProductMultiDimensionalSelectorGuard],
         },
       },

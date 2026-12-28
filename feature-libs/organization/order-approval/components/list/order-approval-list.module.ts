@@ -26,6 +26,12 @@ import { OrderApprovalListComponent } from './order-approval-list.component';
       cmsComponents: {
         OrderApprovalListComponent: {
           component: OrderApprovalListComponent,
+          i18nKeys: [
+            'orderApprovalList',
+            'orderDetails',
+            'orderHistory',
+            'sorting',
+          ],
           guards: [AuthGuard, ApproverGuard],
         },
       },

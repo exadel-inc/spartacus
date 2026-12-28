@@ -23,6 +23,7 @@ import { ConfiguratorAddToCartButtonComponent } from './configurator-add-to-cart
       cmsComponents: {
         ConfiguratorAddToCartButton: {
           component: ConfiguratorAddToCartButtonComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

@@ -35,6 +35,7 @@ import { CheckoutPaymentMethodComponent } from './checkout-payment-method.compon
       cmsComponents: {
         CheckoutPaymentDetails: {
           component: CheckoutPaymentMethodComponent,
+          i18nKeys: ['common', 'paymentCard', 'paymentForm', 'paymentMethods'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

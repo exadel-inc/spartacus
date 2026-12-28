@@ -46,6 +46,7 @@ import { RescheduleServiceOrderComponent } from './reschedule-service-order.comp
       cmsComponents: {
         RescheduleServiceOrder: {
           component: RescheduleServiceOrderComponent,
+          i18nKeys: ['rescheduleService'],
           guards: [AuthGuard, ServiceOrderGuard],
         },
       },

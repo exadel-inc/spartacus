@@ -34,6 +34,7 @@ import { OpfB2bCheckoutDeliveryAddressComponent } from './opf-b2b-checkout-deliv
       cmsComponents: {
         OpfCheckoutDeliveryAddress: {
           component: OpfB2bCheckoutDeliveryAddressComponent,
+          i18nKeys: ['checkoutAddress', 'common'],
         },
       },
     }),

@@ -46,6 +46,7 @@ import { OneTimePasswordLoginFormComponent } from './otp-login-form.component';
       cmsComponents: {
         ReturningCustomerOTPLoginComponent: {
           component: OneTimePasswordLoginFormComponent,
+          i18nKeys: ['loginForm'],
           guards: [NotAuthGuard],
         },
       },

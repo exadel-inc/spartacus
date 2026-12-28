@@ -46,6 +46,7 @@ import { defaultPlaceOrderSpinnerLayoutConfig } from './default-place-order-spin
       cmsComponents: {
         CheckoutPlaceOrder: {
           component: CheckoutPlaceOrderComponent,
+          i18nKeys: ['checkoutReview'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

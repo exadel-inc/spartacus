@@ -22,6 +22,7 @@ import { CheckoutCostCenterComponent } from './checkout-cost-center.component';
       cmsComponents: {
         CheckoutCostCenterComponent: {
           component: CheckoutCostCenterComponent,
+          i18nKeys: ['checkoutB2B'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CartValidationGuard],
         },
       },

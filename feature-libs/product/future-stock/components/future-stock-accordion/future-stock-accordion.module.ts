@@ -22,6 +22,7 @@ import { FutureStockAccordionComponent } from './future-stock-accordion.componen
       cmsComponents: {
         FutureStockComponent: {
           component: FutureStockAccordionComponent,
+          i18nKeys: ['futureStockDropdown'],
         },
       },
     }),

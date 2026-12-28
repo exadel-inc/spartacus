@@ -44,18 +44,22 @@ import { PunchoutSessionComponent } from './punchout-session/punchout-session.co
       cmsComponents: {
         PunchoutSessionComponent: {
           component: PunchoutSessionComponent,
+          i18nKeys: ['punchout'],
         },
         PunchoutErrorComponent: {
           component: PunchoutErrorComponent,
+          i18nKeys: ['punchout'],
         },
         PunchoutButtonsComponent: {
           component: PunchoutButtonsComponent,
+          i18nKeys: ['punchout'],
         },
         PunchoutRequisitionComponent: {
           component: PunchoutRequisitionComponent,
         },
         PunchoutCloseSessionComponent: {
           component: PunchoutCloseSessionComponent,
+          i18nKeys: ['punchout'],
         },
         PunchoutInspectCartComponent: {
           component: PunchoutInspectCartComponent,

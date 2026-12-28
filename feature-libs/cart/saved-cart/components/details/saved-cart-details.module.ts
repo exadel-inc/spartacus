@@ -43,14 +43,17 @@ import { SavedCartDetailsOverviewComponent } from './saved-cart-details-overview
       cmsComponents: {
         SavedCartDetailsOverviewComponent: {
           component: SavedCartDetailsOverviewComponent,
+          i18nKeys: ['savedCartDetails'],
           guards: [AuthGuard],
         },
         SavedCartDetailsItemsComponent: {
           component: SavedCartDetailsItemsComponent,
+          i18nKeys: ['addToCart', 'savedCartDialog'],
           guards: [AuthGuard],
         },
         SavedCartDetailsActionComponent: {
           component: SavedCartDetailsActionComponent,
+          i18nKeys: ['savedCartDetails', 'savedCartList'],
           guards: [AuthGuard],
         },
       },

@@ -36,6 +36,7 @@ import { CartDetailsComponent } from './cart-details.component';
       cmsComponents: {
         CartComponent: {
           component: CartDetailsComponent,
+          i18nKeys: ['cartDetails', 'saveForLaterItems'],
         },
       },
     }),

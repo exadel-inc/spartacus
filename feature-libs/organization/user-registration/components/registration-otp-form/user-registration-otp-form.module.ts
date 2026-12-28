@@ -40,6 +40,7 @@ import { UserRegistrationOTPFormComponent } from './user-registration-otp-form.c
       cmsComponents: {
         RegisterB2BCustomerWithOTPComponent: {
           component: UserRegistrationOTPFormComponent,
+          i18nKeys: ['common', 'userRegistrationForm'],
           guards: [NotAuthGuard],
         },
       },

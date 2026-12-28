@@ -28,6 +28,7 @@ import { ProductIntroComponent } from './product-intro.component';
       cmsComponents: {
         ProductIntroComponent: {
           component: ProductIntroComponent,
+          i18nKeys: ['productDetails', 'productSummary'],
         },
       },
     }),

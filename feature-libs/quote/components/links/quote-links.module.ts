@@ -31,6 +31,7 @@ import { QuoteLinksComponent } from './quote-links.component';
       cmsComponents: {
         QuoteLinksComponent: {
           component: QuoteLinksComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

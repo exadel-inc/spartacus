@@ -35,6 +35,7 @@ import { CheckoutReviewShippingComponent } from './checkout-review-shipping.comp
       cmsComponents: {
         CheckoutReviewShipping: {
           component: CheckoutReviewShippingComponent,
+          i18nKeys: ['addressCard', 'checkoutMode', 'checkoutReview'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

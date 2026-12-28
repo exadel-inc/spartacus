@@ -37,6 +37,7 @@ import { OpfB2bCheckoutPaymentTypeComponent } from './opf-b2b-checkout-payment-t
       cmsComponents: {
         OpfCheckoutPaymentType: {
           component: OpfB2bCheckoutPaymentTypeComponent,
+          i18nKeys: ['checkout', 'checkoutB2B', 'common', 'opfCheckout'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CartValidationGuard],
         },
       },

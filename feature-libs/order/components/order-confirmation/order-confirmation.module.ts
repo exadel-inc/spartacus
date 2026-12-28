@@ -71,18 +71,22 @@ const orderConfirmationComponents = [
       cmsComponents: {
         OrderConfirmationThankMessageComponent: {
           component: OrderConfirmationThankYouMessageComponent,
+          i18nKeys: ['checkoutOrderConfirmation'],
           guards: [OrderConfirmationGuard],
         },
         ReplenishmentConfirmationMessageComponent: {
           component: OrderConfirmationThankYouMessageComponent,
+          i18nKeys: ['checkoutOrderConfirmation'],
           guards: [OrderConfirmationGuard],
         },
         OrderConfirmationItemsComponent: {
           component: OrderConfirmationItemsComponent,
+          i18nKeys: ['checkoutOrderConfirmation'],
           guards: [OrderConfirmationGuard],
         },
         ReplenishmentConfirmationItemsComponent: {
           component: OrderConfirmationItemsComponent,
+          i18nKeys: ['checkoutOrderConfirmation'],
           guards: [OrderConfirmationGuard],
         },
         OrderConfirmationTotalsComponent: {
@@ -95,6 +99,13 @@ const orderConfirmationComponents = [
         },
         OrderConfirmationOverviewComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -105,6 +116,13 @@ const orderConfirmationComponents = [
         },
         ReplenishmentConfirmationOverviewComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -115,10 +133,12 @@ const orderConfirmationComponents = [
         },
         OrderConfirmationShippingComponent: {
           component: OrderConfirmationShippingComponent,
+          i18nKeys: ['addressCard', 'checkoutMode'],
           guards: [OrderConfirmationGuard],
         },
         OrderConfirmationBillingComponent: {
           component: OrderDetailBillingComponent,
+          i18nKeys: ['addressCard', 'paymentCard', 'paymentForm'],
           providers: [
             {
               provide: OrderDetailsService,
