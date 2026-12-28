@@ -22,7 +22,9 @@ import {
   ConfigInitializer,
   provideConfigInitializerFactory,
 } from '../config/config-initializer/config-initializer';
+import { provideConfigValidator } from '../config/config-validator/config-validator';
 import { RoutingConfig } from './configurable-routes';
+import { routingConfigValidator } from './configurable-routes/config/routing-config-validator';
 import { ConfigurableRoutesService } from './configurable-routes/configurable-routes.service';
 import { SecurePortalConfigInitializer } from './configurable-routes/secure-portal-config/secure-portal-config-initializer';
 import { LOCATION_INITIALIZED_MULTI } from './location-initialized-multi/location-initialized-multi';
@@ -99,6 +101,7 @@ export class RoutingModule {
             inject(RoutingConfig)
           );
         }),
+        provideConfigValidator(routingConfigValidator),
         {
           provide: LOCATION_INITIALIZED,
           useFactory: locationInitializedFactory,
