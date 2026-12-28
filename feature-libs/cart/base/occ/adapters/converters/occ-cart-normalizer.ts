@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   Cart,
+  CartConfig,
   ORDER_ENTRY_PROMOTIONS_NORMALIZER,
 } from '@spartacus/cart/base/root';
 import {
@@ -18,6 +19,8 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class OccCartNormalizer implements Converter<Occ.Cart, Cart> {
+  protected cartConfig = inject(CartConfig);
+
   constructor(private converter: ConverterService) {}
 
   convert(source: Occ.Cart, target?: Cart): Cart {
@@ -57,6 +60,12 @@ export class OccCartNormalizer implements Converter<Occ.Cart, Cart> {
       target.potentialOrderPromotions = this.removeDuplicateItems(
         source.potentialOrderPromotions
       );
+      if (this.cartConfig.cart?.promotions?.showOnlyFirstPotentialPromotion) {
+        target.potentialOrderPromotions = target.potentialOrderPromotions.slice(
+          0,
+          1
+        );
+      }
     }
 
     if (source && source.potentialProductPromotions) {
