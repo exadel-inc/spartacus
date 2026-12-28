@@ -155,6 +155,20 @@ describe('ProductFacetService', () => {
         const result = await firstValueFrom(service.facetList$);
         expect(result.facets.length).toEqual(1);
       });
+
+      it('should return facets when the query has surrounding spaces', async () => {
+        vi.spyOn(routingService, 'getRouterState').mockReturnValue(
+          of({
+            state: { ...mockSearchPage.state, params: { query: ' canon :1' } },
+          } as any)
+        );
+        service = new ProductFacetService(
+          routingService,
+          productListComponentService
+        );
+        const result = await firstValueFrom(service.facetList$);
+        expect(result.facets.length).toEqual(1);
+      });
     });
 
     describe('non product listing page', () => {
