@@ -7,6 +7,7 @@ import {
   PickupLocationsSearchFacade,
 } from '@spartacus/pickup-in-store/root';
 import { Observable, of } from 'rxjs';
+import * as publicApi from '../public_api';
 import { DeliveryPointsService } from './delivery-points.service';
 
 class MockActiveCartFacade {
@@ -101,6 +102,10 @@ describe('DeliveryPointsService', () => {
 
   it('should be created', () => {
     expect(deliveryPointsService).toBeDefined();
+  });
+
+  it('should be exported from the public API', () => {
+    expect(publicApi.DeliveryPointsService).toBe(DeliveryPointsService);
   });
 
   it('getDeliveryPointsOfServiceFromCart should return: Observable<Array<DeliveryPointOfServiceItems>> ', () => {
