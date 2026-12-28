@@ -24,6 +24,14 @@ export abstract class CartConfig {
     showRealTimeStockInPDP?: {
       enabled?: boolean;
     };
+    promotions?: {
+      /**
+       * When enabled, only the first potential order promotion is shown
+       * if the backend returns multiple. Priority settings from the
+       * backoffice are not supported.
+       */
+      showOnlyFirstPotentialPromotion?: boolean;
+    };
   };
 }
 

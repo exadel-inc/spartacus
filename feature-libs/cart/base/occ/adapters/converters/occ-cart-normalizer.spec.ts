@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import {
   Cart,
+  CartConfig,
   ORDER_ENTRY_PROMOTIONS_NORMALIZER,
   PromotionResult,
 } from '@spartacus/cart/base/root';
@@ -89,6 +90,42 @@ describe('OccCartNormalizer', () => {
       },
     ]);
   });
+
+  describe('potential order promotions', () => {
+    const potentialOrderPromotions: PromotionResult[] = [
+      { description: 'first', promotion: { code: 'promo_1' } },
+      { description: 'second', promotion: { code: 'promo_2' } },
+    ];
+
+    it('should keep all potential order promotions by default', () => {
+      const result = occCartNormalizer.convert({ potentialOrderPromotions });
+      expect(result.potentialOrderPromotions).toEqual(potentialOrderPromotions);
+    });
+
+    it('should keep only the first potential order promotion when configured', () => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [
+          OccCartNormalizer,
+          { provide: ConverterService, useClass: MockConverterService },
+          {
+            provide: CartConfig,
+            useValue: {
+              cart: { promotions: { showOnlyFirstPotentialPromotion: true } },
+            },
+          },
+        ],
+      });
+
+      const result = TestBed.inject(OccCartNormalizer).convert({
+        potentialOrderPromotions,
+      });
+      expect(result.potentialOrderPromotions).toEqual([
+        potentialOrderPromotions[0],
+      ]);
+    });
+  });
+
   describe('handleQuoteCode', () => {
     const quoteCode = '00100092';
     const quotePurchaseOrderNumber = 'PO12345';

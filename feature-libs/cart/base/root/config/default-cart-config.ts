@@ -17,5 +17,8 @@ export const defaultCartConfig: CartConfig = {
     showRealTimeStockInPDP: {
       enabled: false,
     },
+    promotions: {
+      showOnlyFirstPotentialPromotion: false,
+    },
   },
 };
