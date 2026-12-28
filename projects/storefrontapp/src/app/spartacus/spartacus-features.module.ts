@@ -402,6 +402,7 @@ if (environment.cpq) {
         a11yCouponDialogResetButtonKeyboardAccessible: true,
         a11yInStockInfoTextContrast: true,
         a11yHighContrastFix: true,
+        productServiceDefaultScopeForStatus: true,
         useConfigurableLogoutRedirect: true,
       };
       return appFeatureToggles;
