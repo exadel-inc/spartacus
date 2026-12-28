@@ -10,11 +10,14 @@ import {
   Directive,
   EmbeddedViewRef,
   EventEmitter,
+  inject,
   Injector,
   Input,
+  isDevMode,
   OnChanges,
   OnDestroy,
   Output,
+  Renderer2,
   SimpleChanges,
   TemplateRef,
   ViewContainerRef,
@@ -63,6 +66,8 @@ export class OutletDirective<T = any> implements OnDestroy, OnChanges {
   >();
 
   subscription = new Subscription();
+
+  protected renderer = inject(Renderer2);
 
   constructor(
     private vcr: ViewContainerRef,
@@ -170,6 +175,7 @@ export class OutletDirective<T = any> implements OnDestroy, OnChanges {
         undefined,
         this.getComponentInjector(position)
       );
+      this.markOutletElements([component.location.nativeElement]);
       this.cxComponentRefChange.emit(component);
       return component;
     } else if (tmplOrFactory instanceof TemplateRef) {
@@ -183,9 +189,26 @@ export class OutletDirective<T = any> implements OnDestroy, OnChanges {
       // we do not know if content is created dynamically or not
       // so we apply change detection anyway
       view.markForCheck();
+      this.markOutletElements(view.rootNodes);
 
       this.cxComponentRefChange.emit(view);
       return view;
+    }
+  }
+
+  /**
+   * Adds the outlet name as `cx-outlet` attribute to the given elements
+   * in dev mode, so that outlets can be easily found in the DOM.
+   * Element nodes are detected by `nodeType`, as DOM globals such as
+   * `HTMLElement` are not available in SSR.
+   */
+  private markOutletElements(nodes: any[]): void {
+    if (isDevMode()) {
+      nodes
+        .filter((node) => node?.nodeType === 1) // Node.ELEMENT_NODE
+        .forEach((element) =>
+          this.renderer.setAttribute(element, 'cx-outlet', this.cxOutlet)
+        );
     }
   }
 

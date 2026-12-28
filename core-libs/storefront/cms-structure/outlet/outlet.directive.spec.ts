@@ -4,7 +4,13 @@ import {
   Component,
   ComponentFactoryResolver,
   Inject,
+  isDevMode,
 } from '@angular/core';
+
+vi.mock('@angular/core', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@angular/core')>();
+  return { ...actual, isDevMode: vi.fn() };
+});
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { getLastValueSync } from '@spartacus/core';
@@ -24,6 +30,10 @@ class MockDeferLoaderService {
 }
 
 describe('OutletDirective', () => {
+  beforeEach(() => {
+    vi.mocked(isDevMode).mockReturnValue(true);
+  });
+
   describe('(Non-stacked)', () => {
     @Component({
       template: `
@@ -129,6 +139,26 @@ describe('OutletDirective', () => {
       const compiled = fixture.debugElement.nativeElement;
       expect(compiled.querySelector('#after #original')).toBeTruthy();
       expect(compiled.querySelector('#after #new')).toBeTruthy();
+    });
+
+    it('should add the outlet name to rendered elements in dev mode', () => {
+      const fixture = TestBed.createComponent(MockTemplateComponent);
+      fixture.detectChanges();
+      const compiled = fixture.debugElement.nativeElement;
+      expect(
+        compiled.querySelector('#kept #original').getAttribute('cx-outlet')
+      ).toBe(keptOutlet);
+      expect(
+        compiled.querySelector('#replace #new').getAttribute('cx-outlet')
+      ).toBe(replacedOutlet);
+    });
+
+    it('should not add the outlet name outside dev mode', () => {
+      vi.mocked(isDevMode).mockReturnValue(false);
+      const fixture = TestBed.createComponent(MockTemplateComponent);
+      fixture.detectChanges();
+      const compiled = fixture.debugElement.nativeElement;
+      expect(compiled.querySelector('[cx-outlet]')).toBeNull();
     });
   });
 
@@ -391,6 +421,9 @@ describe('OutletDirective', () => {
       const compiled = fixture.debugElement.nativeElement;
       expect(compiled.querySelector('#kept #original')).toBeFalsy();
       expect(compiled.querySelector('#kept #component')).toBeTruthy();
+      expect(
+        compiled.querySelector('cx-test-component').getAttribute('cx-outlet')
+      ).toBe(keptOutlet);
     });
 
     it('should render component BEFORE', () => {
