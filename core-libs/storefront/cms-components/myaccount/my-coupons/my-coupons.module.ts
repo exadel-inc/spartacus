@@ -67,14 +67,17 @@ import { MyCouponsComponent } from './my-coupons.component';
       cmsComponents: {
         MyCouponsComponent: {
           component: MyCouponsComponent,
+          i18nKeys: ['myCoupons'],
           guards: [AuthGuard],
         },
         CouponClaimComponent: {
           component: CouponClaimComponent,
+          i18nKeys: ['myCoupons'],
           guards: [AuthGuard],
         },
         ClaimDialogComponent: {
           component: ClaimDialogComponent,
+          i18nKeys: ['common', 'myCoupons'],
           guards: [AuthGuard],
         },
       },

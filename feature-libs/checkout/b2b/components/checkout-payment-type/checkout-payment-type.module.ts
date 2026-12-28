@@ -29,6 +29,13 @@ import { CheckoutPaymentTypeComponent } from './checkout-payment-type.component'
       cmsComponents: {
         CheckoutPaymentType: {
           component: CheckoutPaymentTypeComponent,
+          i18nKeys: [
+            'checkout',
+            'checkoutB2B',
+            'common',
+            'httpHandlers',
+            'paymentTypes',
+          ],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CartValidationGuard],
         },
       },

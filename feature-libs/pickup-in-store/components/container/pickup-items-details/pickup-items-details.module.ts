@@ -34,6 +34,7 @@ import { PickUpItemsDetailsComponent } from './pickup-items-details.component';
       cmsComponents: {
         OrderConfirmationPickUpComponent: {
           component: PickUpItemsDetailsComponent,
+          i18nKeys: ['cartItems', 'checkoutPickupInStore', 'common'],
           data: {
             showEdit: false,
             context: 'order',
@@ -41,6 +42,7 @@ import { PickUpItemsDetailsComponent } from './pickup-items-details.component';
         },
         CheckoutReviewPickup: {
           component: PickUpItemsDetailsComponent,
+          i18nKeys: ['cartItems', 'checkoutPickupInStore', 'common'],
           data: {
             showEdit: true,
             context: 'review',
@@ -48,6 +50,7 @@ import { PickUpItemsDetailsComponent } from './pickup-items-details.component';
         },
         PickupInStoreDeliveryModeComponent: {
           component: PickUpItemsDetailsComponent,
+          i18nKeys: ['cartItems', 'checkoutPickupInStore', 'common'],
           data: {
             showEdit: false,
             context: 'deliveryMode',

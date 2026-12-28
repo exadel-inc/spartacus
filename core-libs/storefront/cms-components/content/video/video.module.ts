@@ -28,6 +28,7 @@ import { VideoComponent } from './video.component';
       cmsComponents: {
         VideoComponent: {
           component: VideoComponent,
+          i18nKeys: ['player'],
         },
       },
     }),

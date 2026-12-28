@@ -34,6 +34,7 @@ import { ConfiguratorTextfieldInputFieldComponent } from './input-field/configur
       cmsComponents: {
         TextfieldConfigurationForm: {
           component: ConfiguratorTextfieldFormComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

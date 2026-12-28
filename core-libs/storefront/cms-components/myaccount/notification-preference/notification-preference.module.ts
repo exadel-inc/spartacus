@@ -26,6 +26,7 @@ const myAccountV2CmsMapping: CmsConfig = {
   cmsComponents: {
     NotificationPreferenceComponent: {
       component: MyAccountV2NotificationPreferenceComponent,
+      i18nKeys: ['myAccountV2NotificationPreference'],
       //guards: inherited from standard config,
     },
   },
@@ -52,6 +53,7 @@ const myAccountV2CmsMapping: CmsConfig = {
       cmsComponents: {
         NotificationPreferenceComponent: {
           component: NotificationPreferenceComponent,
+          i18nKeys: ['notificationPreference'],
           guards: [AuthGuard],
         },
       },

@@ -30,6 +30,7 @@ export const budgetCmsConfig: CmsConfig = {
   cmsComponents: {
     ManageBudgetsListComponent: {
       component: ListComponent,
+      i18nKeys: ['common', 'organization'],
       providers: [
         {
           provide: ListService,

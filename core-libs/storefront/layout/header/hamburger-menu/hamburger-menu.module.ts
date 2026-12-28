@@ -16,6 +16,7 @@ import { HamburgerMenuComponent } from './hamburger-menu.component';
       cmsComponents: {
         HamburgerMenuComponent: {
           component: HamburgerMenuComponent,
+          i18nKeys: ['common'],
         },
       },
     }),

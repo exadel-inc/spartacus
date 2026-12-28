@@ -22,6 +22,7 @@ import { ConfiguratorOverviewFilterButtonComponent } from './configurator-overvi
       cmsComponents: {
         ConfiguratorOverviewFilterButton: {
           component: ConfiguratorOverviewFilterButtonComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

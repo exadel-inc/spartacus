@@ -58,6 +58,7 @@ import { VerificationTokenFormComponent } from './verification-token-form.compon
       cmsComponents: {
         VerifyOTPTokenComponent: {
           component: VerificationTokenFormComponent,
+          i18nKeys: ['register', 'verificationTokenForm'],
           guards: [NotAuthGuard, CustomLoginGuard],
           providers: [
             {

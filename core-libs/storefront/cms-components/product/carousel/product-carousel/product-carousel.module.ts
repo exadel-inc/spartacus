@@ -44,6 +44,7 @@ import { ProductCarouselComponent } from './product-carousel.component';
       cmsComponents: {
         ProductCarouselComponent: {
           component: ProductCarouselComponent,
+          i18nKeys: ['productCarousel'],
         },
       },
     }),

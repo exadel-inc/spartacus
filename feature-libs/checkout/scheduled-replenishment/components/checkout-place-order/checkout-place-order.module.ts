@@ -36,6 +36,7 @@ import { CheckoutScheduledReplenishmentPlaceOrderComponent } from './checkout-pl
       cmsComponents: {
         CheckoutPlaceOrder: {
           component: CheckoutScheduledReplenishmentPlaceOrderComponent,
+          i18nKeys: ['checkoutReview'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

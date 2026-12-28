@@ -81,6 +81,7 @@ const myAccountV2CmsMapping: CmsConfig = {
   cmsComponents: {
     AccountOrderDetailsActionsComponent: {
       component: MyAccountV2OrderDetailsActionsComponent,
+      i18nKeys: ['myAccountV2OrderDetails'],
       //guards: inherited from standard config,
     },
   },
@@ -129,10 +130,18 @@ const moduleComponents = [
       cmsComponents: {
         AccountOrderDetailsActionsComponent: {
           component: OrderDetailActionsComponent,
+          i18nKeys: ['common', 'orderDetails'],
           guards: [AuthGuard],
         },
         AccountOrderDetailsItemsComponent: {
           component: OrderDetailItemsComponent,
+          i18nKeys: [
+            'addToCart',
+            'checkoutMode',
+            'checkoutPickupInStore',
+            'deliveryPointOfServiceDetails',
+            'orderDetails',
+          ],
           guards: [AuthGuard],
           data: {
             enableAddToCart: true,
@@ -140,6 +149,13 @@ const moduleComponents = [
         },
         AccountOrderDetailsGroupedItemsComponent: {
           component: OrderDetailItemsComponent,
+          i18nKeys: [
+            'addToCart',
+            'checkoutMode',
+            'checkoutPickupInStore',
+            'deliveryPointOfServiceDetails',
+            'orderDetails',
+          ],
           guards: [AuthGuard],
           data: {
             enableAddToCart: true,
@@ -152,10 +168,24 @@ const moduleComponents = [
         },
         AccountOrderDetailsOverviewComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           guards: [AuthGuard],
         },
         AccountOrderDetailsSimpleOverviewComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           guards: [AuthGuard],
           data: {
             simple: true,
@@ -163,10 +193,12 @@ const moduleComponents = [
         },
         AccountOrderDetailsReorderComponent: {
           component: OrderDetailReorderComponent,
+          i18nKeys: ['reorder'],
           guards: [AuthGuard],
         },
         AccountOrderAttachmentsComponent: {
           component: OrderAttachmentsComponent,
+          i18nKeys: ['attachments'],
           guards: [AuthGuard],
         },
       },

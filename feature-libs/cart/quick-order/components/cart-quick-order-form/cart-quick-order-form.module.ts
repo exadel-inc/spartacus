@@ -36,6 +36,7 @@ import { CartQuickOrderFormComponent } from './cart-quick-order-form.component';
       cmsComponents: {
         CartQuickOrderFormComponent: {
           component: CartQuickOrderFormComponent,
+          i18nKeys: ['quickOrderCartForm'],
         },
       },
     }),

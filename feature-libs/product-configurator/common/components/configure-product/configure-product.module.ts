@@ -25,6 +25,7 @@ import { ConfigureProductComponent } from './configure-product.component';
       cmsComponents: {
         ConfigureProductComponent: {
           component: ConfigureProductComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

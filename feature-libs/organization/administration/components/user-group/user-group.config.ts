@@ -33,6 +33,7 @@ export const userGroupCmsConfig: CmsConfig = {
   cmsComponents: {
     ManageUserGroupsListComponent: {
       component: ListComponent,
+      i18nKeys: ['common', 'organization'],
       providers: [
         {
           provide: ListService,

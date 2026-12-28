@@ -39,6 +39,7 @@ import { CancelOrderComponent } from './cancel-order.component';
       cmsComponents: {
         CancelOrderComponent: {
           component: CancelOrderComponent,
+          i18nKeys: ['formErrors'],
           guards: [AuthGuard],
           providers: [
             {

@@ -30,6 +30,7 @@ import { QuoteItemsComponent } from './quote-items.component';
       cmsComponents: {
         QuoteItemsComponent: {
           component: QuoteItemsComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

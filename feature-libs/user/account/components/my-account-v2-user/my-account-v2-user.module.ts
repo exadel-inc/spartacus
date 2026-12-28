@@ -22,6 +22,7 @@ import { MyAccountV2UserComponent } from './my-account-v2-user.component';
       cmsComponents: {
         MyAccountViewUserComponent: {
           component: MyAccountV2UserComponent,
+          i18nKeys: ['myAccountV2User'],
           guards: [AuthGuard],
         },
       },

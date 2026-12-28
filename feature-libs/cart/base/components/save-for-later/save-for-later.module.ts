@@ -22,6 +22,7 @@ import { SaveForLaterComponent } from './save-for-later.component';
       cmsComponents: {
         SaveForLaterComponent: {
           component: SaveForLaterComponent,
+          i18nKeys: ['saveForLaterItems'],
         },
       },
     }),

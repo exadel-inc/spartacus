@@ -23,6 +23,7 @@ import { ConfiguratorGroupMenuComponent } from './configurator-group-menu.compon
       cmsComponents: {
         ConfiguratorMenu: {
           component: ConfiguratorGroupMenuComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

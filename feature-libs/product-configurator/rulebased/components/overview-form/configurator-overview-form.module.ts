@@ -29,6 +29,7 @@ import { ConfiguratorOverviewFormComponent } from './configurator-overview-form.
       cmsComponents: {
         ConfiguratorOverviewForm: {
           component: ConfiguratorOverviewFormComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

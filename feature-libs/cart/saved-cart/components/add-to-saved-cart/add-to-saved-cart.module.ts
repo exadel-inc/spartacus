@@ -30,6 +30,7 @@ import { AddToSavedCartComponent } from './add-to-saved-cart.component';
       cmsComponents: {
         AddToSavedCartsComponent: {
           component: AddToSavedCartComponent,
+          i18nKeys: ['addToSavedCart'],
         },
       },
     }),

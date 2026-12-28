@@ -44,6 +44,7 @@ import { InvoicesListComponent } from './invoices-list/invoices-list.component';
       cmsComponents: {
         AccountOrderDetailsPDFInvoicesComponent: {
           component: InvoicesListComponent,
+          i18nKeys: ['pdfInvoices'],
           guards: [AuthGuard],
         },
       },

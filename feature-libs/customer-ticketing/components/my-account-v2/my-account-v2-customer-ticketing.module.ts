@@ -24,6 +24,7 @@ import { MyAccountV2CustomerTicketingComponent } from './my-account-v2-customer-
       cmsComponents: {
         MyAccountViewRequestsComponent: {
           component: MyAccountV2CustomerTicketingComponent,
+          i18nKeys: ['customerTicketingList', 'myAccountV2CustomerTicketing'],
           guards: [AuthGuard],
         },
       },

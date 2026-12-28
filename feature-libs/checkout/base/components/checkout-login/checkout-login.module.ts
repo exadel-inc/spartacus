@@ -38,6 +38,7 @@ import { CheckoutLoginComponent } from './checkout-login.component';
       cmsComponents: {
         GuestCheckoutLoginComponent: {
           component: CheckoutLoginComponent,
+          i18nKeys: ['checkoutLogin'],
           guards: [NotCheckoutAuthGuard],
         },
       },

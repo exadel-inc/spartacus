@@ -52,6 +52,7 @@ export const unitsCmsConfig: CmsConfig = {
   cmsComponents: {
     ManageUnitsListComponent: {
       component: UnitListComponent,
+      i18nKeys: ['orgUnit'],
       providers: [
         {
           provide: ListService,

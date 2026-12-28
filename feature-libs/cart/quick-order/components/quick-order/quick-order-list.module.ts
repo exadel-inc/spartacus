@@ -54,6 +54,7 @@ import { QuickOrderTableComponent } from './table/quick-order-table.component';
       cmsComponents: {
         QuickOrderComponent: {
           component: QuickOrderComponent,
+          i18nKeys: ['quickOrderList', 'quickOrderTable'],
           data: {
             quickOrderListLimit: 10,
           },

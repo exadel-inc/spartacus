@@ -50,6 +50,7 @@ import { CdcJsService } from '@spartacus/cdc/root';
       cmsComponents: {
         ReturningCustomerLoginComponent: {
           component: LoginFormComponent,
+          i18nKeys: ['loginForm'],
           guards: [NotAuthGuard],
           providers: [
             {

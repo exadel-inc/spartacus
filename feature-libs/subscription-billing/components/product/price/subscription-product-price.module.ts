@@ -23,6 +23,7 @@ import { SubscriptionProductPriceComponent } from './subscription-product-price.
       cmsComponents: {
         SubscriptionProductPriceComponent: {
           component: SubscriptionProductPriceComponent,
+          i18nKeys: ['subscriptionProduct'],
         },
       },
     }),

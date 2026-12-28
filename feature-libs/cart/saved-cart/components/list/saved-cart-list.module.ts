@@ -34,6 +34,7 @@ import { SavedCartListComponent } from './saved-cart-list.component';
       cmsComponents: {
         AccountSavedCartHistoryComponent: {
           component: SavedCartListComponent,
+          i18nKeys: ['savedCartList'],
           guards: [AuthGuard],
         },
       },

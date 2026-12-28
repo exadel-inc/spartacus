@@ -24,6 +24,7 @@ import { CheckoutReviewOverviewComponent } from './checkout-review-overview.comp
       cmsComponents: {
         CheckoutReviewOverview: {
           component: CheckoutReviewOverviewComponent,
+          i18nKeys: ['cartItems', 'checkoutReview'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

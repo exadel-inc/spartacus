@@ -22,6 +22,7 @@ import { ProductFacetNavigationComponent } from './product-facet-navigation.comp
       cmsComponents: {
         ProductRefinementComponent: {
           component: ProductFacetNavigationComponent,
+          i18nKeys: ['productList'],
         },
       },
     }),

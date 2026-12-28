@@ -42,6 +42,7 @@ import { QuoteListComponent } from './quote-list.component';
       cmsComponents: {
         AccountMyQuotesComponent: {
           component: QuoteListComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

@@ -31,6 +31,7 @@ import { LoginComponent } from './login.component';
       cmsComponents: {
         LoginComponent: {
           component: LoginComponent,
+          i18nKeys: ['miniLogin'],
         },
       },
     }),

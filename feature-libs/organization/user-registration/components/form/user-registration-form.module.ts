@@ -44,6 +44,7 @@ import { UserRegistrationFormService } from './user-registration-form.service';
       cmsComponents: {
         OrganizationUserRegistrationComponent: {
           component: UserRegistrationFormComponent,
+          i18nKeys: ['common', 'userRegistrationForm'],
           guards: [NotAuthGuard],
         },
       },

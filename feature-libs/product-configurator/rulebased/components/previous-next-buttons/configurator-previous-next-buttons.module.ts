@@ -22,6 +22,7 @@ import { ConfiguratorPreviousNextButtonsComponent } from './configurator-previou
       cmsComponents: {
         ConfiguratorPrevNext: {
           component: ConfiguratorPreviousNextButtonsComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

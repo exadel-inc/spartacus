@@ -24,6 +24,7 @@ import { ClearCartComponent } from './clear-cart.component';
       cmsComponents: {
         ClearCartComponent: {
           component: ClearCartComponent,
+          i18nKeys: ['clearCart'],
         },
       },
     }),

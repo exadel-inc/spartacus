@@ -42,6 +42,7 @@ export const userCmsConfig: CmsConfig = {
   cmsComponents: {
     ManageUsersListComponent: {
       component: ListComponent,
+      i18nKeys: ['common', 'organization'],
       providers: [
         {
           provide: ListService,

@@ -42,6 +42,12 @@ import { B2BCheckoutReviewSubmitComponent } from './checkout-review-submit.compo
       cmsComponents: {
         CheckoutReviewOrder: {
           component: B2BCheckoutReviewSubmitComponent,
+          i18nKeys: [
+            'cartItems',
+            'checkoutB2B',
+            'checkoutReview',
+            'paymentTypes',
+          ],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

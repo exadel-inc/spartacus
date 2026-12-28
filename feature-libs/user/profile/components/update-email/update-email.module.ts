@@ -41,6 +41,7 @@ const myAccountV2EmailMapping: CmsConfig = {
   cmsComponents: {
     UpdateEmailComponent: {
       component: MyAccountV2EmailComponent,
+      i18nKeys: ['common', 'myAccountV2Email', 'updateEmailForm'],
     },
   },
 };
@@ -70,6 +71,7 @@ const myAccountV2EmailMapping: CmsConfig = {
       cmsComponents: {
         UpdateEmailComponent: {
           component: UpdateEmailComponent,
+          i18nKeys: ['common', 'updateEmailForm'],
           guards: [AuthGuard],
           providers: [
             {

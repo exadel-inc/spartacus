@@ -26,6 +26,7 @@ import { ConfiguratorVariantCarouselComponent } from './configurator-variant-car
       cmsComponents: {
         ConfiguratorVariantCarousel: {
           component: ConfiguratorVariantCarouselComponent,
+          i18nKeys: ['configurator', 'productCarousel'],
         },
       },
     }),

@@ -33,10 +33,12 @@ import { AnonymousConsentOpenDialogComponent } from './open-dialog/anonymous-con
       cmsComponents: {
         AnonymousConsentManagementBannerComponent: {
           component: AnonymousConsentManagementBannerComponent,
+          i18nKeys: ['anonymousConsents'],
           deferLoading: DeferLoadingStrategy.INSTANT,
         },
         AnonymousConsentOpenDialogComponent: {
           component: AnonymousConsentOpenDialogComponent,
+          i18nKeys: ['anonymousConsents'],
         },
       },
     }),

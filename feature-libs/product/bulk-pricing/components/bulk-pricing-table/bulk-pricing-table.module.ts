@@ -20,6 +20,7 @@ import { BulkPricingTableComponent } from './bulk-pricing-table.component';
       cmsComponents: {
         BulkPricingTableComponent: {
           component: BulkPricingTableComponent,
+          i18nKeys: ['bulkPricingTable'],
         },
       },
     }),

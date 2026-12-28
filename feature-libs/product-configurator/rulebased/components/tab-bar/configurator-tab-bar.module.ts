@@ -30,6 +30,7 @@ import { ConfiguratorTabBarComponent } from './configurator-tab-bar.component';
       cmsComponents: {
         ConfiguratorTabBar: {
           component: ConfiguratorTabBarComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

@@ -32,6 +32,7 @@ import { SubscriptionDetailsComponent } from './subscription-details.component';
       cmsComponents: {
         SubscriptionDetailsComponent: {
           component: SubscriptionDetailsComponent,
+          i18nKeys: ['subscriptionDetails', 'subscriptionList'],
           guards: [AuthGuard],
         },
       },

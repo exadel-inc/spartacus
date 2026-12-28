@@ -30,6 +30,7 @@ import { SpinnerComponent } from '@spartacus/storefront';
             cmsComponents: {
               OAuthCallbackComponent: {
                 component: SpinnerComponent,
+                i18nKeys: ['spinner'],
                 guards: [OAuthCallbackGuard],
               },
             },

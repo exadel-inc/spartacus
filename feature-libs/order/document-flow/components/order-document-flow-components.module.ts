@@ -50,6 +50,7 @@ import {
       cmsComponents: {
         AccountOrderDocumentFlowComponent: {
           component: OrderDocumentFlowComponent,
+          i18nKeys: ['documentFlow'],
           guards: [AuthGuard],
         },
       },

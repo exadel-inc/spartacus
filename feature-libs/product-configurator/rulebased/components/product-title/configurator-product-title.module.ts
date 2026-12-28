@@ -32,6 +32,7 @@ import { ConfiguratorTruncatePathTitleDirective } from './configurator-truncate-
       cmsComponents: {
         ConfiguratorProductTitle: {
           component: ConfiguratorProductTitleComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

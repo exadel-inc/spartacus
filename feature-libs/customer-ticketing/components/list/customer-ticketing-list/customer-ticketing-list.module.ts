@@ -41,6 +41,7 @@ import { CustomerTicketingListComponent } from './customer-ticketing-list.compon
       cmsComponents: {
         SupportTicketHistoryComponent: {
           component: CustomerTicketingListComponent,
+          i18nKeys: ['customerTicketing', 'customerTicketingList'],
           guards: [AuthGuard],
         },
       },

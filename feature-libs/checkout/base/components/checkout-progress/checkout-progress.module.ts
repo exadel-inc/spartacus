@@ -34,6 +34,7 @@ import { MultiLinePipe } from './multiline-titles.pipe';
       cmsComponents: {
         CheckoutProgress: {
           component: CheckoutProgressComponent,
+          i18nKeys: ['checkoutProgress'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CheckoutStepsSetGuard],
         },
       },

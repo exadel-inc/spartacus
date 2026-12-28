@@ -33,6 +33,7 @@ import { SubscriptionListComponent } from './subscription-list.component';
       cmsComponents: {
         SubscriptionHistoryComponent: {
           component: SubscriptionListComponent,
+          i18nKeys: ['subscriptionList'],
           guards: [AuthGuard],
         },
       },

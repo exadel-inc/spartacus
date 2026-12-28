@@ -30,6 +30,7 @@ import { CustomerTicketingDetailsComponent } from './customer-ticketing-details.
       cmsComponents: {
         SupportTicketDetailsComponent: {
           component: CustomerTicketingDetailsComponent,
+          i18nKeys: ['customerTicketing', 'customerTicketingDetails'],
           guards: [AuthGuard],
         },
       },

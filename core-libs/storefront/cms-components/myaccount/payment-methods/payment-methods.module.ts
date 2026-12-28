@@ -33,6 +33,12 @@ import { PaymentMethodsComponent } from './payment-methods.component';
       cmsComponents: {
         AccountPaymentDetailsComponent: {
           component: PaymentMethodsComponent,
+          i18nKeys: [
+            'common',
+            'paymentCard',
+            'paymentMessages',
+            'paymentMethods',
+          ],
           guards: [AuthGuard],
         },
       },

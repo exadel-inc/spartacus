@@ -42,6 +42,7 @@ import { CartCouponComponent } from './cart-coupon.component';
       cmsComponents: {
         CartApplyCouponComponent: {
           component: CartCouponComponent,
+          i18nKeys: ['voucher'],
         },
       },
     }),

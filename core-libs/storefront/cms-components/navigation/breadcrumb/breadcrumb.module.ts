@@ -30,6 +30,7 @@ import { BreadcrumbComponent } from './breadcrumb.component';
       cmsComponents: {
         BreadcrumbComponent: {
           component: BreadcrumbComponent,
+          i18nKeys: ['common'],
         },
       },
     }),

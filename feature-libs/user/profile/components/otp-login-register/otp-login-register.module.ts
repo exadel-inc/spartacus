@@ -53,6 +53,7 @@ import { OneTimePasswordRegisterComponent } from './otp-login-register.component
       cmsComponents: {
         RegisterCustomerWithOTPComponent: {
           component: OneTimePasswordRegisterComponent,
+          i18nKeys: ['common', 'register'],
           guards: [NotAuthGuard],
           providers: [
             {

@@ -22,6 +22,7 @@ import { CategoryNavigationComponent } from './category-navigation.component';
       cmsComponents: {
         CategoryNavigationComponent: {
           component: CategoryNavigationComponent,
+          i18nKeys: ['navigation'],
           data: {
             resetMenuOnClose: true,
           },

@@ -35,6 +35,7 @@ import { QuoteHeaderOverviewComponent } from './quote-header-overview.component'
       cmsComponents: {
         QuoteHeaderOverviewComponent: {
           component: QuoteHeaderOverviewComponent,
+          i18nKeys: ['quote'],
           guards: [AuthGuard],
         },
       },

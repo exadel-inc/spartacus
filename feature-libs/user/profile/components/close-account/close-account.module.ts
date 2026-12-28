@@ -42,6 +42,7 @@ import { CloseAccountComponent } from './components/close-account/close-account.
       cmsComponents: {
         CloseAccountComponent: {
           component: CloseAccountComponent,
+          i18nKeys: ['closeAccount', 'common'],
           guards: [AuthGuard],
         },
       },

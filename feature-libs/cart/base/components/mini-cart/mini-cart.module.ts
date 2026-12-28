@@ -30,6 +30,7 @@ import { MiniCartComponent } from './mini-cart.component';
       cmsComponents: {
         MiniCartComponent: {
           component: MiniCartComponent,
+          i18nKeys: ['miniCart', 'spinner'],
         },
       },
     }),

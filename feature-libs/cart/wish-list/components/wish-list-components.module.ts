@@ -45,6 +45,7 @@ import { WishListComponent } from './wish-list/wish-list.component';
       cmsComponents: {
         WishListComponent: {
           component: WishListComponent,
+          i18nKeys: ['cartItems', 'wishlist'],
           data: {
             composition: {
               inner: ['ProductAddToCartComponent'],

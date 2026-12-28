@@ -50,6 +50,7 @@ import { ForgotPasswordComponent } from './forgot-password.component';
       cmsComponents: {
         ForgotPasswordComponent: {
           component: ForgotPasswordComponent,
+          i18nKeys: ['common', 'forgottenPassword'],
           guards: [NotAuthGuard],
           providers: [
             {

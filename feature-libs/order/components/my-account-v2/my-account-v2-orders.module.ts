@@ -35,6 +35,12 @@ import { MyAccountV2OrdersComponent } from './my-account-v2-orders.component';
       cmsComponents: {
         MyAccountViewOrderComponent: {
           component: MyAccountV2OrdersComponent,
+          i18nKeys: [
+            'myAccountV2OrderHistory',
+            'myAccountV2Orders',
+            'orderDetails',
+            'orderHistory',
+          ],
           guards: [AuthGuard],
         },
       },

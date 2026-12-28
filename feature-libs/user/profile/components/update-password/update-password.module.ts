@@ -41,6 +41,7 @@ const myAccountV2PasswordMapping: CmsConfig = {
   cmsComponents: {
     UpdatePasswordComponent: {
       component: MyAccountV2PasswordComponent,
+      i18nKeys: ['common', 'myAccountV2PasswordForm', 'updatePasswordForm'],
     },
   },
 };
@@ -69,6 +70,7 @@ const myAccountV2PasswordMapping: CmsConfig = {
       cmsComponents: {
         UpdatePasswordComponent: {
           component: UpdatePasswordComponent,
+          i18nKeys: ['common', 'updatePasswordForm'],
           guards: [AuthGuard],
           providers: [
             {

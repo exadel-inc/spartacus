@@ -48,6 +48,7 @@ export const accountSummaryListCmsConfig: CmsConfig = {
   cmsComponents: {
     ManageAccountSummaryListComponent: {
       component: AccountSummaryListComponent,
+      i18nKeys: ['orgUnit'],
       providers: [
         {
           provide: ListService,

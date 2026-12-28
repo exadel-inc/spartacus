@@ -43,6 +43,7 @@ import { CustomerTicketingReopenComponent } from './customer-ticketing-reopen.co
       cmsComponents: {
         SupportTicketReopenComponent: {
           component: CustomerTicketingReopenComponent,
+          i18nKeys: ['customerTicketingDetails'],
           guards: [AuthGuard],
         },
       },

@@ -23,6 +23,7 @@ import { ConfiguratorPriceSummaryComponent } from './configurator-price-summary.
       cmsComponents: {
         ConfiguratorPriceSummary: {
           component: ConfiguratorPriceSummaryComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

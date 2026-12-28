@@ -28,6 +28,7 @@ import { CheckoutScheduleReplenishmentOrderComponent } from './checkout-schedule
       cmsComponents: {
         CheckoutScheduleReplenishmentOrder: {
           component: CheckoutScheduleReplenishmentOrderComponent,
+          i18nKeys: ['checkoutScheduledReplenishment'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

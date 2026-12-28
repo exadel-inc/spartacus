@@ -31,6 +31,7 @@ import { CheckoutProgressMobileTopComponent } from './checkout-progress-mobile-t
       cmsComponents: {
         CheckoutProgressMobileTop: {
           component: CheckoutProgressMobileTopComponent,
+          i18nKeys: ['cartItems', 'common'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CheckoutStepsSetGuard],
         },
       },

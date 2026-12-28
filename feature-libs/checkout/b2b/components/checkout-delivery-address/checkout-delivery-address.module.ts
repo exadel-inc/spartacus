@@ -38,6 +38,7 @@ import { B2BCheckoutDeliveryAddressComponent } from './checkout-delivery-address
       cmsComponents: {
         CheckoutDeliveryAddress: {
           component: B2BCheckoutDeliveryAddressComponent,
+          i18nKeys: ['checkoutAddress', 'common'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CartValidationGuard],
         },
       },

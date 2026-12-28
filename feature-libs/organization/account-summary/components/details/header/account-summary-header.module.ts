@@ -20,6 +20,7 @@ export const accountSummaryHeaderCmsConfig: CmsConfig = {
   cmsComponents: {
     AccountSummaryHeaderComponent: {
       component: AccountSummaryHeaderComponent,
+      i18nKeys: ['orgAccountSummary'],
       guards: [AuthGuard, AdminGuard],
     },
   },

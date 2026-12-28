@@ -51,6 +51,7 @@ import { LoginFormComponent } from './login-form.component';
       cmsComponents: {
         ReturningCustomerLoginComponent: {
           component: LoginFormComponent,
+          i18nKeys: ['loginForm'],
           guards: [NotAuthGuard, CustomLoginGuard],
           providers: [
             {

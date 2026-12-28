@@ -24,6 +24,7 @@ import { ConfiguratorUpdateMessageComponent } from './configurator-update-messag
       cmsComponents: {
         ConfiguratorUpdateMessage: {
           component: ConfiguratorUpdateMessageComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

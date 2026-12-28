@@ -32,6 +32,7 @@ import { RouterModule } from '@angular/router';
       cmsComponents: {
         SubscriptionBillDetailsComponent: {
           component: SubscriptionBillingDetailsComponent,
+          i18nKeys: ['subscriptionBillingDetails'],
           guards: [AuthGuard],
         },
       },

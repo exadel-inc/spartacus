@@ -39,6 +39,7 @@ import { OpfTokenisationPaymentMethodService } from './opf-tokenisation-payment-
       cmsComponents: {
         CheckoutPaymentDetails: {
           component: OpfTokenisationPaymentMethodComponent,
+          i18nKeys: ['checkoutReview', 'paymentCard', 'paymentForm'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

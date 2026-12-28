@@ -67,6 +67,7 @@ import { ProductViewComponent } from './product-view/product-view.component';
       cmsComponents: {
         CMSProductListComponent: {
           component: ProductListComponent,
+          i18nKeys: ['productList', 'sorting'],
           data: {
             composition: {
               inner: ['ProductAddToCartComponent'],
@@ -75,6 +76,7 @@ import { ProductViewComponent } from './product-view/product-view.component';
         },
         ProductGridComponent: {
           component: ProductListComponent,
+          i18nKeys: ['productList', 'sorting'],
           data: {
             composition: {
               inner: ['ProductAddToCartComponent'],
@@ -83,6 +85,7 @@ import { ProductViewComponent } from './product-view/product-view.component';
         },
         SearchResultsListComponent: {
           component: ProductListComponent,
+          i18nKeys: ['productList', 'sorting'],
           data: {
             composition: {
               inner: ['ProductAddToCartComponent'],

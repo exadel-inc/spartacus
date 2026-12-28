@@ -17,6 +17,7 @@ import { QuoteRequestButtonComponent } from './quote-request-button.component';
       cmsComponents: {
         QuoteRequestComponent: {
           component: QuoteRequestButtonComponent,
+          i18nKeys: ['quote'],
         },
       },
     }),

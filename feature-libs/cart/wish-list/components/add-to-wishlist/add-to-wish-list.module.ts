@@ -38,6 +38,7 @@ import { AddToWishListComponent } from './add-to-wish-list.component';
       cmsComponents: {
         AddToWishListComponent: {
           component: AddToWishListComponent,
+          i18nKeys: ['addToWishList'],
         },
       },
     }),

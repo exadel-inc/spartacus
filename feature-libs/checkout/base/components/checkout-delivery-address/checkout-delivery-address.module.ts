@@ -36,6 +36,7 @@ import { CheckoutDeliveryAddressComponent } from './checkout-delivery-address.co
       cmsComponents: {
         CheckoutDeliveryAddress: {
           component: CheckoutDeliveryAddressComponent,
+          i18nKeys: ['addressBook', 'addressCard', 'checkoutAddress', 'common'],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard, CartValidationGuard],
         },
       },

@@ -36,6 +36,7 @@ import { CDCForgotPasswordComponentService } from './cdc-forgot-password-compone
       cmsComponents: {
         ForgotPasswordComponent: {
           component: ForgotPasswordComponent,
+          i18nKeys: ['common', 'forgottenPassword'],
           providers: [
             {
               provide: ForgotPasswordComponentService,

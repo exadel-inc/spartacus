@@ -22,6 +22,7 @@ import { ProductSummaryComponent } from './product-summary.component';
       cmsComponents: {
         ProductSummaryComponent: {
           component: ProductSummaryComponent,
+          i18nKeys: ['productSummary'],
         },
       },
     }),

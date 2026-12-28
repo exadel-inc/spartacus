@@ -42,6 +42,7 @@ import { SearchBoxComponent } from './search-box.component';
       cmsComponents: {
         SearchBoxComponent: {
           component: SearchBoxComponent,
+          i18nKeys: ['common', 'searchBox'],
         },
       },
     }),

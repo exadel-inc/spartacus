@@ -35,6 +35,7 @@ import { CancelServiceOrderComponent } from './cancel-service-order.component';
       cmsComponents: {
         CancelServiceOrder: {
           component: CancelServiceOrderComponent,
+          i18nKeys: ['cancelService', 'common'],
           guards: [AuthGuard, CancelServiceOrderGuard],
         },
       },

@@ -40,6 +40,14 @@ import { CheckoutReviewSubmitComponent } from './checkout-review-submit.componen
       cmsComponents: {
         CheckoutReviewOrder: {
           component: CheckoutReviewSubmitComponent,
+          i18nKeys: [
+            'addressCard',
+            'cartItems',
+            'checkoutMode',
+            'checkoutReview',
+            'paymentCard',
+            'paymentForm',
+          ],
           guards: [CheckoutAuthGuard, CartNotEmptyGuard],
         },
       },

@@ -52,6 +52,7 @@ import { RegisterVerificationTokenFormComponent } from './verification-token-for
       cmsComponents: {
         VerifyOTPForB2BRegistrationComponent: {
           component: RegisterVerificationTokenFormComponent,
+          i18nKeys: ['register', 'verificationTokenForm'],
           guards: [NotAuthGuard],
           providers: [
             {

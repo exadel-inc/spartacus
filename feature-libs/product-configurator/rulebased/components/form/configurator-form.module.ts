@@ -24,6 +24,7 @@ import { ConfiguratorFormComponent } from './configurator-form.component';
       cmsComponents: {
         ConfiguratorForm: {
           component: ConfiguratorFormComponent,
+          i18nKeys: ['configurator'],
         },
       },
     }),

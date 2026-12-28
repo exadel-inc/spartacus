@@ -31,6 +31,7 @@ import { VisualPickingTabComponent } from './visual-picking-tab.component';
       cmsComponents: {
         VisualPickingTabComponent: {
           component: VisualPickingTabComponent,
+          i18nKeys: ['epdVisualization'],
         },
       },
     } as CmsConfig),

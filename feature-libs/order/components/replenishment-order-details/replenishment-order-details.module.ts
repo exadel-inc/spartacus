@@ -52,6 +52,13 @@ const moduleComponents = [ReplenishmentOrderCancellationComponent];
       cmsComponents: {
         ReplenishmentDetailItemsComponent: {
           component: OrderDetailItemsComponent,
+          i18nKeys: [
+            'addToCart',
+            'checkoutMode',
+            'checkoutPickupInStore',
+            'deliveryPointOfServiceDetails',
+            'orderDetails',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -70,6 +77,13 @@ const moduleComponents = [ReplenishmentOrderCancellationComponent];
         },
         ReplenishmentDetailShippingComponent: {
           component: OrderOverviewComponent,
+          i18nKeys: [
+            'addressCard',
+            'orderDetails',
+            'paymentCard',
+            'paymentForm',
+            'paymentTypes',
+          ],
           providers: [
             {
               provide: OrderDetailsService,
@@ -79,9 +93,11 @@ const moduleComponents = [ReplenishmentOrderCancellationComponent];
         },
         ReplenishmentDetailActionsComponent: {
           component: ReplenishmentOrderCancellationComponent,
+          i18nKeys: ['common', 'orderDetails'],
         },
         ReplenishmentDetailOrderHistoryComponent: {
           component: OrderHistoryComponent,
+          i18nKeys: ['orderDetails', 'orderHistory', 'sorting'],
         },
       },
     }),

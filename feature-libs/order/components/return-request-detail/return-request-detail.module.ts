@@ -38,12 +38,15 @@ const components = [
       cmsComponents: {
         ReturnRequestOverviewComponent: {
           component: ReturnRequestOverviewComponent,
+          i18nKeys: ['common', 'returnRequest', 'returnRequestList'],
         },
         ReturnRequestItemsComponent: {
           component: ReturnRequestItemsComponent,
+          i18nKeys: ['cartItems', 'returnRequest'],
         },
         ReturnRequestTotalsComponent: {
           component: ReturnRequestTotalsComponent,
+          i18nKeys: ['returnRequest'],
         },
       },
     }),

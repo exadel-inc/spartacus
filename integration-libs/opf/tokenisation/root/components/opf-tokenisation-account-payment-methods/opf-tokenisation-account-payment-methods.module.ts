@@ -35,6 +35,12 @@ import {
       cmsComponents: {
         AccountPaymentDetailsComponent: {
           component: OpfTokenisationAccountPaymentMethodsComponent,
+          i18nKeys: [
+            'common',
+            'paymentCard',
+            'paymentMessages',
+            'paymentMethods',
+          ],
           guards: [AuthGuard],
         },
       },
