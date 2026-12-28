@@ -2,6 +2,10 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Store, StoreModule } from '@ngrx/store';
 import { DEFAULT_SCOPE, ProductLoadingService } from '@spartacus/core';
 import { firstValueFrom, lastValueFrom, of } from 'rxjs';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from '../../features-config/feature-toggles/testing';
 import { Product } from '../../model/product.model';
 import { ProductActions } from '../store/actions/index';
 import { PRODUCT_FEATURE, StateWithProduct } from '../store/product-state';
@@ -34,6 +38,7 @@ describe('ProductService', () => {
       ],
       providers: [
         ProductService,
+        provideMockFeatureToggles({}),
         {
           provide: ProductLoadingService,
           useClass: MockProductLoadingService,
@@ -100,6 +105,35 @@ describe('ProductService', () => {
       );
       const result = await firstValueFrom(service.isSuccess('testId'));
       expect(result).toBeTruthy();
+    });
+  });
+
+  describe('with productServiceDefaultScopeForStatus enabled', () => {
+    beforeEach(() => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productServiceDefaultScopeForStatus',
+        true
+      );
+    });
+
+    it('isLoading should use DEFAULT_SCOPE when scope is omitted', async () => {
+      store.dispatch(new ProductActions.LoadProduct('testId', DEFAULT_SCOPE));
+      expect(await firstValueFrom(service.isLoading('testId'))).toBe(true);
+      expect(await firstValueFrom(service.isLoading('testId', ''))).toBe(false);
+    });
+
+    it('isSuccess should use DEFAULT_SCOPE when scope is omitted', async () => {
+      store.dispatch(
+        new ProductActions.LoadProductSuccess({ code: 'testId' }, DEFAULT_SCOPE)
+      );
+      expect(await firstValueFrom(service.isSuccess('testId'))).toBe(true);
+    });
+
+    it('hasError should use DEFAULT_SCOPE when scope is omitted', async () => {
+      store.dispatch(
+        new ProductActions.LoadProductFail('testId', 'err', DEFAULT_SCOPE)
+      );
+      expect(await firstValueFrom(service.hasError('testId'))).toBe(true);
     });
   });
 

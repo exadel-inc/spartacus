@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { Observable, of } from 'rxjs';
+import { FeatureToggles } from '../../features-config/feature-toggles/feature-toggles-tokens';
 import { Product } from '../../model/product.model';
 import { DEFAULT_SCOPE } from '../../occ/occ-models/occ-endpoints.model';
 import { ProductScope } from '../model/product-scope';
@@ -18,6 +19,8 @@ import { ProductSelectors } from '../store/selectors/index';
   providedIn: 'root',
 })
 export class ProductService {
+  private featureToggles = inject(FeatureToggles);
+
   constructor(
     protected store: Store<StateWithProduct>,
     protected productLoading: ProductLoadingService
@@ -50,8 +53,9 @@ export class ProductService {
    */
   isLoading(
     productCode: string,
-    scope: ProductScope | string = ''
+    scope?: ProductScope | string
   ): Observable<boolean> {
+    scope ??= this.getDefaultStatusScope();
     return this.store.pipe(
       select(
         ProductSelectors.getSelectedProductLoadingFactory(productCode, scope)
@@ -64,8 +68,9 @@ export class ProductService {
    */
   isSuccess(
     productCode: string,
-    scope: ProductScope | string = ''
+    scope?: ProductScope | string
   ): Observable<boolean> {
+    scope ??= this.getDefaultStatusScope();
     return this.store.pipe(
       select(
         ProductSelectors.getSelectedProductSuccessFactory(productCode, scope)
@@ -78,12 +83,23 @@ export class ProductService {
    */
   hasError(
     productCode: string,
-    scope: ProductScope | string = ''
+    scope?: ProductScope | string
   ): Observable<boolean> {
+    scope ??= this.getDefaultStatusScope();
     return this.store.pipe(
       select(
         ProductSelectors.getSelectedProductErrorFactory(productCode, scope)
       )
     );
+  }
+
+  /**
+   * Scope used by the status methods when no scope is given.
+   * With `productServiceDefaultScopeForStatus` enabled it matches the default of `get()`.
+   */
+  private getDefaultStatusScope(): string {
+    return this.featureToggles.productServiceDefaultScopeForStatus
+      ? DEFAULT_SCOPE
+      : '';
   }
 }

@@ -1024,6 +1024,15 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * When enabled, `ProductService.isLoading()`, `isSuccess()` and `hasError()`
+   * use `DEFAULT_SCOPE` when the `scope` argument is omitted - the same default
+   * scope as `ProductService.get()`. When disabled, they keep defaulting to `''`.
+   *
+   * Affects: `ProductService`
+   */
+  productServiceDefaultScopeForStatus?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1134,4 +1143,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  productServiceDefaultScopeForStatus: false,
 };
