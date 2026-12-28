@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { WindowRef } from '@spartacus/core';
+import * as publicApi from '../public_api';
 import { CurrentLocationService } from './current-location.service';
 import { MockWinRef } from 'core-libs/storefront/shared/test/mock-window-ref';
 
@@ -53,6 +54,10 @@ describe('CurrentLocationService', () => {
     service = TestBed.inject(CurrentLocationService);
     windowRef = TestBed.inject(WindowRef);
   };
+
+  it('should be exported from the public API', () => {
+    expect(publicApi.CurrentLocationService).toBe(CurrentLocationService);
+  });
 
   describe('with native window', () => {
     beforeEach(() => {
