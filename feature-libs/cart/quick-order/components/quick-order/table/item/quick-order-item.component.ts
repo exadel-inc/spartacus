@@ -83,7 +83,9 @@ export class QuickOrderItemComponent implements OnInit, OnDestroy {
   protected watchProductAdd(): Subscription {
     return this.quickOrderService.getProductAdded().subscribe((productCode) => {
       if (productCode === this.entry.product?.code) {
-        this.quantityControl = new UntypedFormControl(this.entry.quantity);
+        this.quantityControl.setValue(this.entry.quantity, {
+          emitEvent: false,
+        });
         this.cd.detectChanges();
       }
     });
