@@ -37,6 +37,20 @@ describe('StoreAddressComponent', () => {
   it('should create', () => {
     expect(component).toBeDefined();
   });
+
+  it('should render the region name', () => {
+    component.storeDetails = {
+      address: { region: { isocode: 'US-NY', name: 'New York' } },
+    };
+    fixture.componentRef.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.querySelector(
+      '.cx-store-full-address'
+    ).textContent;
+    expect(text).toContain('New York');
+    expect(text).not.toContain('[object Object]');
+  });
 });
 
 /**
