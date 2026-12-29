@@ -6,7 +6,7 @@ import {
   HttpErrorHandler,
   HttpResponseStatus,
 } from '@spartacus/core';
-import { BadCartRequestHandler } from './bad-cart-request.handler';
+import { BadCartRequestHandler } from '../../public_api';
 
 const MockRequest = {} as HttpRequest<any>;
 
