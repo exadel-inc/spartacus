@@ -104,7 +104,11 @@ exports[`Spartacus Product Multi-Dimensional schematics: ng-add list feature gen
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -292,7 +296,11 @@ exports[`Spartacus Product Multi-Dimensional schematics: ng-add selector feature
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

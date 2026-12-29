@@ -155,7 +155,11 @@ exports[`Spartacus Pickup in Store schematics: ng-add Pick Up In Store feature g
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

@@ -9,7 +9,11 @@ exports[`Workspace utils getProject should return project 1`] = `
         "development": {
           "extractLicenses": false,
           "optimization": false,
-          "sourceMap": true,
+          "sourceMap": {
+            "scripts": true,
+            "styles": true,
+            "vendor": true,
+          },
         },
         "production": {
           "budgets": [
@@ -124,7 +128,11 @@ exports[`Workspace utils getProjectTargets should return project targets 1`] = `
       "development": {
         "extractLicenses": false,
         "optimization": false,
-        "sourceMap": true,
+        "sourceMap": {
+          "scripts": true,
+          "styles": true,
+          "vendor": true,
+        },
       },
       "production": {
         "budgets": [

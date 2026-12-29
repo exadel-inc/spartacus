@@ -214,7 +214,11 @@ exports[`Spartacus SAP EPD Visualization integration schematics: ng-add SAP EPD 
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

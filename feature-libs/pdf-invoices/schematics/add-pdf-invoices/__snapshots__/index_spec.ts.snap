@@ -101,7 +101,11 @@ exports[`Spartacus PDF Invoices schematics: ng-add PDF Invoices feature general 
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

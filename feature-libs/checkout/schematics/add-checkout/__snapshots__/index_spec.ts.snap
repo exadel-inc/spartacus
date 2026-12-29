@@ -227,7 +227,11 @@ exports[`Spartacus Checkout schematics: ng-add Checkout feature b2b general setu
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -418,7 +422,11 @@ exports[`Spartacus Checkout schematics: ng-add Checkout feature base general set
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -703,7 +711,11 @@ exports[`Spartacus Checkout schematics: ng-add Checkout feature scheduled replen
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

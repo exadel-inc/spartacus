@@ -13,7 +13,11 @@ exports[`add-ssr angular.json should be configured properly 1`] = `
             "development": {
               "extractLicenses": false,
               "optimization": false,
-              "sourceMap": true,
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true,
+              },
             },
             "noSsr": {
               "prerender": false,

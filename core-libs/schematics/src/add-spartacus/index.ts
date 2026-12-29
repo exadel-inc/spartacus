@@ -315,6 +315,40 @@ function increaseBudgets(options: SpartacusOptions): Rule {
 }
 
 /**
+ * Enables source maps of vendor libraries (like Spartacus) in the `development` build configuration,
+ * so the Spartacus source code can be inspected and debugged in the browser Dev Tools.
+ */
+function enableVendorSourceMaps(options: SpartacusOptions): Rule {
+  return (tree: Tree, context: SchematicContext): Tree => {
+    const { path, workspace: angularJson } = getWorkspace(tree);
+    const projectName = getDefaultProjectNameFromWorkspace(tree);
+    const project = angularJson.projects[projectName];
+    const developmentConfiguration =
+      project.architect?.build?.configurations?.development;
+    if (!developmentConfiguration) {
+      return tree;
+    }
+
+    if (options.debug) {
+      context.logger.info(`⌛️ Enabling vendor source maps...`);
+    }
+
+    // `@schematics/angular` types `sourceMap` as boolean only, while the builder also accepts an object
+    (developmentConfiguration as Record<string, unknown>).sourceMap = {
+      scripts: true,
+      styles: true,
+      vendor: true,
+    };
+    tree.overwrite(path, JSON.stringify(angularJson, null, 2));
+
+    if (options.debug) {
+      context.logger.info(`✅ Vendor source maps enabled.`);
+    }
+    return tree;
+  };
+}
+
+/**
  * Checks if the app is standalone (by checking existence of app.config.ts).
  * Checks if the app uses Angular 2016 filename convention (by checking `component.ts` suffix in app.component.ts).
  *
@@ -564,6 +598,7 @@ export function addSpartacus(options: SpartacusOptions): Rule {
       options.useMetaTags ? updateIndexFile(tree, options) : noop(),
 
       increaseBudgets(options),
+      enableVendorSourceMaps(options),
       createStylePreprocessorOptions(options),
 
       addFeatures(options, features),

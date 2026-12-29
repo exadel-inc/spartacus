@@ -137,7 +137,11 @@ exports[`Spartacus Estimated-Delivery-Date schematics: ng-add Estimated-Delivery
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
