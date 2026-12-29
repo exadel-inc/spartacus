@@ -155,7 +155,11 @@ exports[`Spartacus Storefinder schematics: ng-add Storefinder feature general se
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

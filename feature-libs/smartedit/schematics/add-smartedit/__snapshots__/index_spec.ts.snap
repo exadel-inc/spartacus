@@ -118,7 +118,11 @@ exports[`Spartacus SmartEdit schematics: ng-add SmartEdit feature general setup 
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

@@ -148,7 +148,11 @@ exports[`Spartacus SAP OPF integration schematics: ng-add SAP OPF feature genera
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

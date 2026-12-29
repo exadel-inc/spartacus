@@ -210,7 +210,11 @@ exports[`Spartacus Quote schematics: ng-add Quote feature general setup styling 
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"

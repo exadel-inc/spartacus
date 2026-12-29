@@ -139,7 +139,11 @@ exports[`Spartacus Qualtrics schematics: ng-add Qualtrics feature general setup 
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
