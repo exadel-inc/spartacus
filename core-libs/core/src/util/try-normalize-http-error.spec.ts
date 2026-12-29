@@ -142,6 +142,26 @@ describe('tryNormalizeHttpError', () => {
       );
       expect(result instanceof HttpErrorModel).toBeTruthy();
     });
+
+    it('should normalize error without backend error body', () => {
+      const mockError = new HttpErrorResponse({
+        headers: new HttpHeaders().set('xxx', 'xxx'),
+        status: 500,
+        statusText: 'Unknown error',
+        url: '/xxx',
+      });
+      const result = tryNormalizeHttpError(mockError, logger);
+      expect(result).toEqual(
+        expect.objectContaining({
+          message: mockError.message,
+          status: mockError.status,
+          statusText: mockError.statusText,
+          url: mockError.url,
+        })
+      );
+      expect((result as HttpErrorModel).details).toBeUndefined();
+      expect(result instanceof HttpErrorModel).toBeTruthy();
+    });
   });
 
   describe('when the provided error is an instance of HttpErrorModel due to backoff mechanism', () => {
