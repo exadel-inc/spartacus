@@ -196,7 +196,7 @@ export class ProductListComponentService {
       query: queryParams.query || this.getQueryFromRouteParams(routeParams),
       pageSize: queryParams.pageSize || this.config.view?.defaultPageSize,
       currentPage: queryParams.currentPage,
-      sortCode: queryParams.sortCode,
+      sortCode: queryParams.sortCode || this.config.view?.defaultSortCode,
     };
   }
 
