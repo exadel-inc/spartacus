@@ -33,11 +33,13 @@ export class UserAccountService implements UserAccountFacade {
    */
   protected userAddressChanged$ = this.actionsSubject.pipe(
     filter((action) =>
-      [
-        UserActions.ADD_USER_ADDRESS_SUCCESS,
-        UserActions.UPDATE_USER_ADDRESS_SUCCESS,
-        UserActions.DELETE_USER_ADDRESS_SUCCESS,
-      ].includes(action.type)
+      (
+        [
+          UserActions.ADD_USER_ADDRESS_SUCCESS,
+          UserActions.UPDATE_USER_ADDRESS_SUCCESS,
+          UserActions.DELETE_USER_ADDRESS_SUCCESS,
+        ] as string[]
+      ).includes(action.type)
     )
   );
 
