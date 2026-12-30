@@ -1,5 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { OCC_USER_ID_CURRENT, UserIdService } from '@spartacus/core';
+import { ActionsSubject } from '@ngrx/store';
+import {
+  OCC_USER_ID_CURRENT,
+  UserActions,
+  UserIdService,
+} from '@spartacus/core';
 import { User } from '@spartacus/user/account/root';
 import { firstValueFrom, of } from 'rxjs';
 import { UserAccountService } from './user-account.service';
@@ -26,6 +31,7 @@ describe('UserAccountService', () => {
       providers: [
         { provide: UserIdService, useClass: MockUserIdService },
         { provide: UserAccountConnector, useClass: MockUserAccountConnector },
+        ActionsSubject,
         UserAccountService,
       ],
     });
@@ -54,6 +60,29 @@ describe('UserAccountService', () => {
       const userIdService = TestBed.inject(UserIdService);
       expect(userIdService.takeUserId).toHaveBeenCalled();
       expect(connector.get).toHaveBeenCalledWith('current');
+    });
+
+    it.each([
+      new UserActions.AddUserAddressSuccess({}),
+      new UserActions.UpdateUserAddressSuccess({}),
+      new UserActions.DeleteUserAddressSuccess({}),
+    ])('should reload user details on $type', (action) => {
+      const subscription = service.get().subscribe();
+      expect(connector.get).toHaveBeenCalledTimes(1);
+
+      TestBed.inject(ActionsSubject).next(action);
+
+      expect(connector.get).toHaveBeenCalledTimes(2);
+      subscription.unsubscribe();
+    });
+
+    it('should not reload user details on address request actions', () => {
+      const subscription = service.get().subscribe();
+
+      TestBed.inject(ActionsSubject).next(new UserActions.AddUserAddress({}));
+
+      expect(connector.get).toHaveBeenCalledTimes(1);
+      subscription.unsubscribe();
     });
   });
 });
